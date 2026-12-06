@@ -108,3 +108,10 @@ autoplay = "Run"
 position = Vector2(0, 2)
 scale = Vector2(2, 2)
 shape = SubResource("CapsuleShape2D_ukyrk")
+
+[node name="Cyote_time" type="Timer" parent="." unique_id=479489015]
+wait_time = 0.2
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1963678786]
+position_smoothing_enabled = true

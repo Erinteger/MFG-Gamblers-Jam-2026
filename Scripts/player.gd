@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 550.0
+const SPEED = 600.0
 const JUMP_VELOCITY = -1000.0
 
 var jumping = false
