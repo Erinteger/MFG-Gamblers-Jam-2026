@@ -8,6 +8,13 @@
 
 [node name="Player" parent="." unique_id=2121535171 instance=ExtResource("1_jjgbg")]
 position = Vector2(256, 136)
+grav_mod = 15
+
+[node name="Cyote_time" type="Timer" parent="Player" unique_id=1683599864]
+wait_time = 5.0
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1085289484]
 
 [node name="TileMapLayer" parent="." unique_id=521992508 instance=ExtResource("2_bo1nx")]
 position = Vector2(256, 136)
