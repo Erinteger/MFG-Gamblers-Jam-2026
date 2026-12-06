@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 600.0
+const SPEED = 550.0
 const JUMP_VELOCITY = -1000.0
 
 var jumping = false
@@ -22,6 +22,7 @@ var health = 3
 
 
 @onready var cyote_timer = $"Cyote_time"
+@onready var anisprite = $AnimatedSprite2D
 
 func jump():
 	if is_on_floor():
@@ -55,8 +56,16 @@ func _physics_process(delta: float) -> void:
 		var direction = Input.get_axis("left","right")
 		if direction:
 			velocity.x = direction * SPEED
+			if direction>0:
+				anisprite.play("Run")
+				anisprite.flip_h = false
+			elif direction<0:
+				anisprite.play("Run")
+				anisprite.flip_h = true
 		else:
 			velocity.x = move_toward(velocity.x,0,SPEED/sliperyness)
+		if velocity.x == 0:
+			anisprite.play("Idle")
 			
 		
 		
