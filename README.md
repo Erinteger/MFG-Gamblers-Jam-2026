@@ -5,10 +5,10 @@
 <p><strong>Bonus Restriction -&nbsp;</strong><span class="ch">T</span><span class="ch">h</span><span class="ch">e</span> <span class="ch">g</span><span class="ch">a</span><span class="ch">m</span><span class="ch">e</span> <span class="ch">u</span><span class="ch">s</span><span class="ch">e</span><span class="ch">s</span> <span class="ch">t</span><span class="ch">h</span><span class="ch">e</span> <span class="ch">r</span><span class="ch">e</span><span class="ch">a</span><span class="ch">l</span><span class="ch">-</span><span class="ch">w</span><span class="ch">o</span><span class="ch">r</span><span class="ch">l</span><span class="ch">d</span> <span class="ch">t</span><span class="ch">i</span><span class="ch">m</span><span class="ch">e</span></p>
 <h2><span class="ch">Team Members</span></h2>
 <ul>
-<li>Erin (Erinteger)</li>
-<li>Jake (pauldatato)</li>
-<li>Alex (alexandermarosz12-gif)</li>
-<li>Ethan (Cliff-Warden)</li>
+<li>Erin (<a href="https://github.com/Erinteger">Erinteger</a>)</li>
+<li>Jake (<a href="https://github.com/pauldatato">pauldatato</a>)</li>
+<li>Alex (<a href="https://github.com/alexandermarosz12-gif">alexandermarosz12-gif</a>)</li>
+<li>Ethan (<a href="https://github.com/Cliff-Warden">Cliff-Warden</a>)</li>
 <li>Dare (Kingbot2000)</li>
 </ul>
 <p>&nbsp;</p>
