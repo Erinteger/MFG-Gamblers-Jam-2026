@@ -11,7 +11,7 @@ position = Vector2(256, 136)
 grav_mod = 15
 
 [node name="Cyote_time" type="Timer" parent="Player" unique_id=1683599864]
-wait_time = 5.0
+wait_time = 0.05
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1085289484]

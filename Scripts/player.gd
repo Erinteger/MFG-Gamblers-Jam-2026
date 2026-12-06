@@ -28,6 +28,7 @@ func jump():
 		print("jump")
 		velocity += Vector2(0,JUMP_VELOCITY)
 	if not is_on_floor() and cyote_timer.time_left>0:
+		velocity.y = 0
 		print("Cyote jump")
 		velocity += Vector2(0,JUMP_VELOCITY)
 	cyote_timer.stop()
