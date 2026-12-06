@@ -6,9 +6,9 @@
 <h2><span class="ch">Team Members</span></h2>
 <ul>
 <li>Erin (Erinteger)</li>
-<li>Jake (LeJake)</li>
-<li>Alex (smartfridge88)</li>
-<li>Ethan (CliffWarden)</li>
+<li>Jake (pauldatato)</li>
+<li>Alex (alexandermarosz12-gif)</li>
+<li>Ethan (Cliff-Warden)</li>
 <li>Dare (Kingbot2000)</li>
 </ul>
 <p>&nbsp;</p>
