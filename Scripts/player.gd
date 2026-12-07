@@ -43,6 +43,7 @@ func heal() -> void:
 # main pysics prosses and movement
 #---------------------------------
 func jump():
+	anisprite.play("Jump_start")
 	if is_on_floor(): # if is on the floor it will set velocity.y to jumpvel + velocity.y 
 		velocity += Vector2(0,-JUMP_VELOCITY)
 	if not is_on_floor() and cyote_timer.time_left>0: # does the same for cyote time and cancles gravty
@@ -90,31 +91,32 @@ func _physics_process(delta: float) -> void:
 		if direction:
 			velocity.x += direction * SPEED
 			if direction>0:
-				anisprite.play("Run")
+				#if Current_state != States.JUMPING or Current_state != States.DASHING:
+					#anisprite.play("Run")
 				anisprite.flip_h = false
 			elif direction<0:
-				anisprite.play("Run")
+				#anisprite.play("Run")
 				anisprite.flip_h = true
 		#print(velocity.x)
 		#print(SPEED)
 		#print(current_resistance)
 		velocity.x = move_toward(velocity.x,0,SPEED/current_resistance) # handles slowdown when no button is pressed
-		if velocity.x == 0: # plays idle when velocty.x 
-			anisprite.play("Idle")
+		
 			
 		match Current_state:
 			States.IDLE:
-				pass
+				anisprite.play("Idle")
 			States.DEAD:
 				var temp = clamp(velocity.x, -0.01, 0.01)
 				velocity.x = temp
 			States.JUMPING:
-				var temp = clamp(velocity.x, -1000,1000)
+				var temp = clamp(velocity.x, -750,750)
 				velocity.x = temp
 			States.DASHING:
-				var temp = clamp(velocity.x, -1750, 1750)
+				var temp = clamp(velocity.x, -1000, 1000)
 				velocity.x = temp
 			States.WALKING:
+				anisprite.play("Run")
 				var temp = clamp(velocity.x, -600, 600)
 				velocity.x = temp
 			States.DASH_CHARGE:
