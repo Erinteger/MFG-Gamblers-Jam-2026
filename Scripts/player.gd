@@ -60,11 +60,11 @@ func _physics_process(delta: float) -> void:
 		if not is_on_floor(): # what the FUCK DOES THIS DO - I DON'T KNOW IT WAS A REMENANT FROM ERINS OLD CODE THAT I DIDNT WANT TO BREAK ANYTHING
 			Current_state = States.IDLE
 			
-		if Input.is_action_pressed("up"): # calls jump on control "up"
+		if Input.is_action_just_pressed("up"): # calls jump on control "up"
 			Current_state = States.JUMPING
 			jump()
 			
-		if Current_state != States.JUMPING: # This allows for variable jump height
+		if Current_state != States.JUMPING and (not Input.is_action_pressed("up")): # This allows for variable jump height
 			velocity += Vector2(0,get_gravity().y/grav_mod)
 		
 		var direction = Input.get_axis("left","right") # gets axis for sprite direction
