@@ -93,10 +93,10 @@ animations = [{
 "speed": 15.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=2121535171]
+[node name="Player" type="CharacterBody2D" unique_id=2121535171 groups=["player"]]
 script = ExtResource("1_cvnsp")
-JUMP_VELOCITY = 900.0
 grav_mod = 200
+base_resistance = 5
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=764809498]
@@ -115,6 +115,13 @@ autoplay = "Run"
 [node name="Cyote_time" type="Timer" parent="." unique_id=479489015]
 wait_time = 0.15
 one_shot = true
+<<<<<<< HEAD
+=======
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1963678786]
 rotation_smoothing_enabled = true
+
+[node name="Dash_time" type="Timer" parent="." unique_id=38005674]
+wait_time = 1.5
+one_shot = true
+>>>>>>> c89cf9141bf0296f9f86868c85e9915eb6290fbf
