@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 # vars for movement. mesured in pixels per second (assumed)
 @export var SPEED = 600.0
-@export var JUMP_VELOCITY = -1000.0
+@export var JUMP_VELOCITY = 1000.0
 @export var grav_mod = 75
 @export var sliperyness = 10
 
@@ -26,11 +26,10 @@ var health = 3
 
 func jump():
 	if is_on_floor(): # if is on the floor it will set velocity.y to jumpvel + velocity.y
-		velocity += Vector2(0,JUMP_VELOCITY)
+		velocity += Vector2(0,-JUMP_VELOCITY)
 	if not is_on_floor() and cyote_timer.time_left>0: # does the same for cyote time and cancles gravty
-		print(cyote_timer.time_left)
 		velocity.y = 0
-		velocity += Vector2(0,JUMP_VELOCITY)
+		velocity += Vector2(0,-JUMP_VELOCITY)
 	cyote_timer.stop() # stops timer as to not run in background
 	
 func _physics_process(delta: float) -> void:
