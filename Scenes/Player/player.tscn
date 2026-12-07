@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://h54oaefyjld2" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://bes088fyiqkd4" path="res://Assets/Sprites/Mole_Reference.png" id="2_6t5aa"]
 [ext_resource type="Texture2D" uid="uid://dape5rp3r5xvf" path="res://Assets/Sprites/mole_run_no_smile.png" id="3_6t5aa"]
-[ext_resource type="PackedScene" uid="uid://djub3fo5nn7rk" path="res://Scenes/menus/temp_game_menu.tscn" id="4_mtuoh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8gbba"]
 size = Vector2(12, 25.5)
@@ -94,7 +93,7 @@ animations = [{
 "speed": 15.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=2121535171]
+[node name="Player" type="CharacterBody2D" unique_id=2121535171 groups=["player"]]
 script = ExtResource("1_cvnsp")
 metadata/_edit_group_ = true
 
@@ -114,13 +113,3 @@ autoplay = "Run"
 [node name="Cyote_time" type="Timer" parent="." unique_id=479489015]
 wait_time = 0.15
 one_shot = true
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1963678786]
-
-[node name="Temp Game menu" parent="." unique_id=1955698823 instance=ExtResource("4_mtuoh")]
-offset_left = -640.0
-offset_top = -360.0
-offset_right = -640.0
-offset_bottom = -360.0
-
-[connection signal="damagetaken" from="." to="Temp Game menu" method="_on_player_damagetaken"]

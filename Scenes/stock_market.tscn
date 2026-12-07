@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cd5uruid75vid"]
 
-[ext_resource type="Script" uid="uid://b6k2wl5fgglot" path="res://stock_market.gd" id="1_r8ss1"]
+[ext_resource type="Script" uid="uid://da6rhqymvl6i1" path="res://Scripts/stock_market.gd" id="1_r8ss1"]
+[ext_resource type="Script" uid="uid://bn7n1q5r4n3jn" path="res://addons/easy_charts/control_charts/chart.gd" id="2_8cg3d"]
 
 [node name="Stock Market" type="Control" unique_id=1229284631]
 layout_mode = 3
@@ -14,3 +15,14 @@ layout_mode = 0
 offset_right = 228.0
 offset_bottom = 111.0
 color = Color(0, 0, 0, 1)
+
+[node name="Chart" type="PanelContainer" parent="." unique_id=473820432]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_8cg3d")
+metadata/_custom_type_script = "uid://bn7n1q5r4n3jn"
+
+[node name="Update" type="Timer" parent="Chart" unique_id=1920188889]
+
+[connection signal="timeout" from="Chart/Update" to="." method="_on_update_timeout"]

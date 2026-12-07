@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bpvlch557dskq"]
+
+[ext_resource type="Script" uid="uid://domm8b16d6aa2" path="res://Scripts/map_gen.gd" id="1_yvtpi"]
+[ext_resource type="PackedScene" uid="uid://bxkl8skfgv5qh" path="res://Scenes/Rooms/elevator.tscn" id="2_v2s11"]
+[ext_resource type="PackedScene" uid="uid://ijovjk4o1rjq" path="res://Scenes/Rooms/temproom_1.tscn" id="3_jbk22"]
+[ext_resource type="PackedScene" uid="uid://bjidy7f8cbu0t" path="res://Scenes/Rooms/temproom_2.tscn" id="4_l6a1f"]
+
+[node name="Map gen" type="Node2D" unique_id=199749677]
+script = ExtResource("1_yvtpi")
+
+[node name="Elevator" parent="." unique_id=658153698 instance=ExtResource("2_v2s11")]
+visible = false
+
+[node name="Temproom1" parent="." unique_id=574451529 instance=ExtResource("3_jbk22")]
+visible = false
+
+[node name="Temproom_2" parent="." unique_id=952403703 instance=ExtResource("4_l6a1f")]
+visible = false
