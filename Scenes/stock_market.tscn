@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cd5uruid75vid"]
+
+[ext_resource type="Script" uid="uid://b6k2wl5fgglot" path="res://stock_market.gd" id="1_r8ss1"]
+
+[node name="Stock Market" type="Control" unique_id=1229284631]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_r8ss1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1252955291]
+layout_mode = 0
+offset_right = 228.0
+offset_bottom = 111.0
+color = Color(0, 0, 0, 1)
