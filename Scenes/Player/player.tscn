@@ -117,10 +117,10 @@ one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1963678786]
 
-[node name="Temp Game menu" parent="Camera2D" unique_id=1955698823 instance=ExtResource("4_mtuoh")]
+[node name="Temp Game menu" parent="." unique_id=1955698823 instance=ExtResource("4_mtuoh")]
 offset_left = -640.0
 offset_top = -360.0
 offset_right = -640.0
 offset_bottom = -360.0
 
-[connection signal="damagetaken" from="." to="Camera2D/Temp Game menu" method="_on_player_damagetaken"]
+[connection signal="damagetaken" from="." to="Temp Game menu" method="_on_player_damagetaken"]
