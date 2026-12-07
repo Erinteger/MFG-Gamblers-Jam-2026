@@ -25,29 +25,29 @@ var health = 3
 #---------------------------------
 
 func jump():
-	if is_on_floor(): # if is on the floor it will set velocity.y to jumpvel + velocity.y
+	if is_on_floor(): # if is on the floor it will set velocity.y to jumpvel + velocity.y 
 		velocity += Vector2(0,-JUMP_VELOCITY)
 	if not is_on_floor() and cyote_timer.time_left>0: # does the same for cyote time and cancles gravty
 		velocity.y = 0
 		velocity += Vector2(0,-JUMP_VELOCITY)
-	cyote_timer.stop() # stops timer as to not run in background
+	cyote_timer.stop() # stops timer as to not run in background and to stop repeated 
 	
 func _physics_process(delta: float) -> void:
 	
 	if ALstate != AliveDeadState.DEAD:
-		if (not is_on_floor()) or (cyote_timer.time_left>0): # checks if cyote time is 0 annd not on floor then will aply grav, else cyote
+		if (not is_on_floor()) or (cyote_timer.time_left>0): # checks if cyote time is not 0 and not on floor then will aply grav, else cyote
 			velocity += get_gravity() * delta
 		else:
 			cyote_timer.start()
 			
-		if not is_on_floor(): # what the FUCK DOES THIS DO
+		if not is_on_floor(): # what the FUCK DOES THIS DO - I DON'T KNOW IT WAS A REMENANT FROM ERINS OLD CODE THAT I DIDNT WANT TO BREAK ANYTHING
 			jumping = false
 			
-		if Input.is_action_pressed("up"): # calls jump on control "up" WHAT THE FUCK DOES JUMPING DO
+		if Input.is_action_pressed("up"): # calls jump on control "up" WHAT THE FUCK DOES JUMPING DO - I STILL DO NOT DO
 			jumping = true
 			jump()
 			
-		if not jumping: # ETHAN WHAT THE FUCK
+		if not jumping: # ETHAN WHAT THE FUCK -I THINK IT DOES GRAVITY SHENANIGANS
 			velocity += Vector2(0,get_gravity().y/grav_mod)
 		
 		var direction = Input.get_axis("left","right") # gets axis for sprite direction
