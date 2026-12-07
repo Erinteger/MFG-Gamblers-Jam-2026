@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://badrieug0db8x" path="res://Scenes/player.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://md8mypn6q4lw" path="res://Scenes/placeholder_tilemap.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://d05ws8wcrfrrc" path="res://Scenes/spike.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://d16g46mce5dev" path="res://Scenes/Temp_platforrm.tscn" id="4_jjvhh"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yf5fn"]
+distance = -410.1083
 
 [node name="Main" type="Node2D" unique_id=1878519089]
 
@@ -16,3 +20,27 @@ tile_map_data = PackedByteArray("AAD8/wQAAAAAAAAAAAD9/wQAAAABAAAAAAD+/wQAAAABAAA
 
 [node name="Spike" parent="." unique_id=843139492 instance=ExtResource("3_8gbba")]
 position = Vector2(766, 383)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2075394442]
+position = Vector2(11.350586, 458.8917)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=233517912]
+position = Vector2(-11.350586, -87.89169)
+shape = SubResource("WorldBoundaryShape2D_yf5fn")
+
+[node name="Platforms" type="Node" parent="." unique_id=1228951647]
+
+[node name="Platform" parent="Platforms" unique_id=684151536 instance=ExtResource("4_jjvhh")]
+position = Vector2(-44, 656)
+
+[node name="Platform2" parent="Platforms" unique_id=1762912506 instance=ExtResource("4_jjvhh")]
+position = Vector2(-45, 592)
+
+[node name="Platform3" parent="Platforms" unique_id=742160457 instance=ExtResource("4_jjvhh")]
+position = Vector2(-45, 528)
+
+[node name="Platform4" parent="Platforms" unique_id=1515661767 instance=ExtResource("4_jjvhh")]
+position = Vector2(-45, 464)
+
+[node name="Platform5" parent="Platforms" unique_id=1921333522 instance=ExtResource("4_jjvhh")]
+position = Vector2(-45, 400)
