@@ -18,8 +18,22 @@ var health = 3
 #animation handling
 @onready var anisprite = $AnimatedSprite2D
 
-#var state = "idle" # unsure how many states there should be, should there be seperate for falling and idle? - Yes
+ 
 
+#---------------------------------
+# damage health and DEATH
+#---------------------------------
+
+func damage() -> void:
+	if health > 0:
+		health -= 1 
+		#will add dammage direction eventually
+		print(health)
+		if health == 0:
+			ALstate = AliveDeadState.DEAD # death logic goes here
+
+func heal() -> void:
+	health += 1
 #---------------------------------
 # main pysics prosses and movement
 #---------------------------------
@@ -43,11 +57,11 @@ func _physics_process(delta: float) -> void:
 		if not is_on_floor(): # what the FUCK DOES THIS DO - I DON'T KNOW IT WAS A REMENANT FROM ERINS OLD CODE THAT I DIDNT WANT TO BREAK ANYTHING
 			jumping = false
 			
-		if Input.is_action_pressed("up"): # calls jump on control "up" WHAT THE FUCK DOES JUMPING DO - I STILL DO NOT DO
+		if Input.is_action_pressed("up"): # calls jump on control "up"
 			jumping = true
 			jump()
 			
-		if not jumping: # ETHAN WHAT THE FUCK -I THINK IT DOES GRAVITY SHENANIGANS
+		if not jumping: # This allows for variable jump height
 			velocity += Vector2(0,get_gravity().y/grav_mod)
 		
 		var direction = Input.get_axis("left","right") # gets axis for sprite direction
@@ -65,17 +79,3 @@ func _physics_process(delta: float) -> void:
 			anisprite.play("Idle")
 			
 		move_and_slide()
-
-#---------------------------------
-# damage health and DEATH
-#---------------------------------
-
-func damage() -> void:
-	if health > 0:
-		health -= 1 # get damaging node to send its pos so we can give a specific knockback direction?
-		print(health)
-		if health == 0:
-			ALstate = AliveDeadState.DEAD # death logic goes here
-
-func heal() -> void:
-	health += 1

@@ -111,7 +111,7 @@ animation = &"Idle"
 autoplay = "Run"
 
 [node name="Cyote_time" type="Timer" parent="." unique_id=479489015]
-wait_time = 0.1
+wait_time = 0.15
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1963678786]
