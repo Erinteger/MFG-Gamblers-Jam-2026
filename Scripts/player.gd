@@ -10,6 +10,9 @@ extends CharacterBody2D
 var jumping = false # if not jumping it will create gavity, else it is ether on the floor or in cyote time
 @onready var cyote_timer = $"Cyote_time"
 
+#signal for health to com to game menu
+signal damagetaken(health)
+
 # alive dead state + health
 enum States  { IDLE, DEAD, JUMPING }
 var Current_state = States.IDLE
@@ -27,8 +30,8 @@ var health = 3
 func damage() -> void:
 	if health > 0:
 		health -= 1 
+		damagetaken.emit(health)
 		#will add dammage direction eventually
-		print(health)
 		if health == 0:
 			Current_state = States.DEAD # death logic goes here
 

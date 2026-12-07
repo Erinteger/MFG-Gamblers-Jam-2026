@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://ghxlslstft47"]
 
-[ext_resource type="PackedScene" uid="uid://badrieug0db8x" path="res://Scenes/player.tscn" id="1_jjgbg"]
-[ext_resource type="PackedScene" uid="uid://md8mypn6q4lw" path="res://Scenes/placeholder_tilemap.tscn" id="2_bo1nx"]
-[ext_resource type="PackedScene" uid="uid://d05ws8wcrfrrc" path="res://Scenes/spike.tscn" id="3_8gbba"]
-[ext_resource type="PackedScene" uid="uid://d16g46mce5dev" path="res://Scenes/Temp_platforrm.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://badrieug0db8x" path="res://Scenes/Player/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://md8mypn6q4lw" path="res://Scenes/Tilemaps/placeholder_tilemap.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://d05ws8wcrfrrc" path="res://Scenes/Enemies/spike.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://d16g46mce5dev" path="res://Scenes/Rooms/Temp_platforrm.tscn" id="4_jjvhh"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yf5fn"]
 distance = -410.1083
