@@ -4,8 +4,8 @@ extends CharacterBody2D
 @export var SPEED = 600.0
 @export var JUMP_VELOCITY = 1000.0
 @export var grav_mod = 75
-@export var sliperyness = 10
-
+@export var base_resistance = 10
+var current_resistance = base_resistance
 # cyote and jump baced varables
 var jumping = false # if not jumping it will create gavity, else it is ether on the floor or in cyote time
 @onready var cyote_timer = $"Cyote_time"
@@ -14,12 +14,14 @@ var jumping = false # if not jumping it will create gavity, else it is ether on 
 signal damagetaken(health)
 
 # alive dead state + health
-enum States  { IDLE, DEAD, JUMPING }
+enum States  { IDLE, DEAD, JUMPING, WALKING, DASHING, DASH_CHARGE }
 var Current_state = States.IDLE
 var health = 3
 
 #animation handling
 @onready var anisprite = $AnimatedSprite2D
+@onready var dash_time: Timer = $Dash_time
+
 
  
 
@@ -40,7 +42,6 @@ func heal() -> void:
 #---------------------------------
 # main pysics prosses and movement
 #---------------------------------
-
 func jump():
 	if is_on_floor(): # if is on the floor it will set velocity.y to jumpvel + velocity.y 
 		velocity += Vector2(0,-JUMP_VELOCITY)
@@ -50,35 +51,72 @@ func jump():
 	cyote_timer.stop() # stops timer as to not run in background and to stop repeated 
 	
 func _physics_process(delta: float) -> void:
-	
+	print(velocity.x)
 	if Current_state != States.DEAD:
-		if (not is_on_floor()) or (cyote_timer.time_left>0): # checks if cyote time is not 0 and not on floor then will aply grav, else cyote
+		if ((not is_on_floor()) or (not cyote_timer.time_left>0)): # checks if cyote time is not 0 and not on floor then will aply grav, else cyote
 			velocity += get_gravity() * delta
 		else:
 			cyote_timer.start()
 			
-		if not is_on_floor(): # what the FUCK DOES THIS DO - I DON'T KNOW IT WAS A REMENANT FROM ERINS OLD CODE THAT I DIDNT WANT TO BREAK ANYTHING
-			Current_state = States.IDLE
-			
+		if not is_on_floor(): 
+			#Current_state = States.IDLE
+			if Input.is_action_pressed("left") or Input.is_action_pressed("right"):
+				current_resistance = 100
+			else:
+				current_resistance = base_resistance
+		else:
+			if velocity.x == 0:
+				Current_state = States.IDLE
+			elif Current_state != States.DASHING:
+				Current_state = States.WALKING
+			current_resistance = base_resistance
+					
 		if Input.is_action_just_pressed("up"): # calls jump on control "up"
 			Current_state = States.JUMPING
 			jump()
-			
-		if Current_state != States.JUMPING and (not Input.is_action_pressed("up")): # This allows for variable jump height
+		if not (Current_state == States.JUMPING and Input.is_action_pressed("up")): # This allows for variable jump height
 			velocity += Vector2(0,get_gravity().y/grav_mod)
 		
+		
+		
+		
+		
 		var direction = Input.get_axis("left","right") # gets axis for sprite direction
+		if Input.is_action_pressed("dash"):
+			
+			Current_state = States.DASHING
+			velocity.x += 0.0001 * direction
+			print("Dash")
 		if direction:
-			velocity.x = direction * SPEED
+			velocity.x += direction * SPEED
 			if direction>0:
 				anisprite.play("Run")
 				anisprite.flip_h = false
 			elif direction<0:
 				anisprite.play("Run")
 				anisprite.flip_h = true
-		else:
-			velocity.x = move_toward(velocity.x,0,SPEED/sliperyness) # handles slowdown when no button is pressed
+		#print(velocity.x)
+		#print(SPEED)
+		#print(current_resistance)
+		velocity.x = move_toward(velocity.x,0,SPEED/current_resistance) # handles slowdown when no button is pressed
 		if velocity.x == 0: # plays idle when velocty.x 
 			anisprite.play("Idle")
 			
+		match Current_state:
+			States.IDLE:
+				pass
+			States.DEAD:
+				var temp = clamp(velocity.x, -0.01, 0.01)
+				velocity.x = temp
+			States.JUMPING:
+				var temp = clamp(velocity.x, -1000,1000)
+				velocity.x = temp
+			States.DASHING:
+				var temp = clamp(velocity.x, -1750, 1750)
+				velocity.x = temp
+			States.WALKING:
+				var temp = clamp(velocity.x, -600, 600)
+				velocity.x = temp
+			States.DASH_CHARGE:
+				velocity = Vector2(0,0)
 		move_and_slide()
