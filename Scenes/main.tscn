@@ -1,14 +1,13 @@
 [gd_scene format=3 uid="uid://ghxlslstft47"]
 
 [ext_resource type="PackedScene" uid="uid://bpvlch557dskq" path="res://Scenes/Rooms/map_gen.tscn" id="1_8gbba"]
-[ext_resource type="PackedScene" uid="uid://badrieug0db8x" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://badrieug0db8x" path="res://Scenes/Player/player.tscn" id="1_jjgbg"]
 
 [node name="Main" type="Node2D" unique_id=1878519089]
 
 [node name="Map gen" parent="." unique_id=199749677 instance=ExtResource("1_8gbba")]
 
 [node name="Player" parent="." unique_id=2121535171 instance=ExtResource("1_jjgbg")]
-position = Vector2(256, 136)
+position = Vector2(245, 146)
 collision_layer = 2
 collision_mask = 3
-grav_mod = 75
