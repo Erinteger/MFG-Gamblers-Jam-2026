@@ -15,4 +15,4 @@ script = ExtResource("1_ak87k")
 layout_mode = 0
 offset_right = 188.0
 offset_bottom = 79.0
-text = "Health - 3/3"
+text = "Health: 3/3"
