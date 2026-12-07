@@ -95,6 +95,8 @@ animations = [{
 
 [node name="Player" type="CharacterBody2D" unique_id=2121535171]
 script = ExtResource("1_cvnsp")
+JUMP_VELOCITY = 900.0
+grav_mod = 200
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=764809498]
@@ -115,4 +117,4 @@ wait_time = 0.15
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1963678786]
-position_smoothing_enabled = true
+rotation_smoothing_enabled = true

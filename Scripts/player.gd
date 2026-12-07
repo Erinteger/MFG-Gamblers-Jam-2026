@@ -11,8 +11,8 @@ var jumping = false # if not jumping it will create gavity, else it is ether on 
 @onready var cyote_timer = $"Cyote_time"
 
 # alive dead state + health
-enum AliveDeadState  { ALIVE, DEAD }
-var ALstate = AliveDeadState.ALIVE
+enum States  { IDLE, DEAD, JUMPING }
+var Current_state = States.IDLE
 var health = 3
 
 #animation handling
@@ -30,7 +30,7 @@ func damage() -> void:
 		#will add dammage direction eventually
 		print(health)
 		if health == 0:
-			ALstate = AliveDeadState.DEAD # death logic goes here
+			Current_state = States.DEAD # death logic goes here
 
 func heal() -> void:
 	health += 1
@@ -48,20 +48,20 @@ func jump():
 	
 func _physics_process(delta: float) -> void:
 	
-	if ALstate != AliveDeadState.DEAD:
+	if Current_state != States.DEAD:
 		if (not is_on_floor()) or (cyote_timer.time_left>0): # checks if cyote time is not 0 and not on floor then will aply grav, else cyote
 			velocity += get_gravity() * delta
 		else:
 			cyote_timer.start()
 			
 		if not is_on_floor(): # what the FUCK DOES THIS DO - I DON'T KNOW IT WAS A REMENANT FROM ERINS OLD CODE THAT I DIDNT WANT TO BREAK ANYTHING
-			jumping = false
+			Current_state = States.IDLE
 			
 		if Input.is_action_pressed("up"): # calls jump on control "up"
-			jumping = true
+			Current_state = States.JUMPING
 			jump()
 			
-		if not jumping: # This allows for variable jump height
+		if Current_state != States.JUMPING: # This allows for variable jump height
 			velocity += Vector2(0,get_gravity().y/grav_mod)
 		
 		var direction = Input.get_axis("left","right") # gets axis for sprite direction
