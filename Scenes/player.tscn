@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://bes088fyiqkd4" path="res://Assets/Sprites/Mole_Reference.png" id="2_6t5aa"]
 [ext_resource type="Texture2D" uid="uid://ccqvjqkrbidkd" path="res://Assets/Sprites/mole_run_smile.png" id="2_cvnsp"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8gbba"]
+size = Vector2(12, 25.5)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
 atlas = ExtResource("2_cvnsp")
 region = Rect2(0, 0, 64, 64)
@@ -90,27 +93,25 @@ animations = [{
 "speed": 15.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ukyrk"]
-radius = 10.5
-height = 27.0
-
 [node name="Player" type="CharacterBody2D" unique_id=2121535171]
 script = ExtResource("1_cvnsp")
 metadata/_edit_group_ = true
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=764809498]
+position = Vector2(0, 4.5)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_8gbba")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2145109409]
 z_index = 5
+texture_filter = 1
+position = Vector2(1, 0)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"Idle"
 autoplay = "Run"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=764809498]
-position = Vector2(0, 2)
-scale = Vector2(2, 2)
-shape = SubResource("CapsuleShape2D_ukyrk")
-
 [node name="Cyote_time" type="Timer" parent="." unique_id=479489015]
-wait_time = 0.2
+wait_time = 0.1
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1963678786]
