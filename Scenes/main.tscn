@@ -8,7 +8,7 @@
 [node name="Map gen" parent="." unique_id=199749677 instance=ExtResource("1_8gbba")]
 
 [node name="Player" parent="." unique_id=2121535171 instance=ExtResource("1_jjgbg")]
-position = Vector2(245, 146)
+position = Vector2(188, 1310)
 collision_layer = 2
 collision_mask = 3
 

@@ -4,13 +4,14 @@ extends Node2D
 signal hit(type)
 # Preloads all room scenes
 
-const ELEVATOR_LEFT = preload("uid://bxkl8skfgv5qh")
-const ELEVATOR_RIGHT = preload("uid://k5vjktgxfq8x")
 const TEMPROOM_1 = preload("uid://ijovjk4o1rjq")
 
+const ELEVATOR_LEFT = preload("uid://nljjt62ikj8o")
+const ELEVATOR_RIGHT = preload("uid://k5vjktgxfq8x")
+
 # Room sizes in tILES
-@export var room_width = 20
-@export var room_height = 16
+@export var room_width = 40
+@export var room_height = 32
 
 # Tile size in pixels
 @export var tile_size = 64
