@@ -5,7 +5,7 @@ extends Node2D
 @onready var detector: Area2D = $"player detector"
 
 
-func _ready() -> void:
+func _ready() -> void: # genuenly fogor what dis do.
 	detector.body_entered.connect(_on_body_entered)
 	camera.enabled = false
 

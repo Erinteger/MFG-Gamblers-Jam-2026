@@ -37,21 +37,24 @@ func generate_room(room_chosen, position_x):
 	var room = room_scenes[room_chosen].instantiate() # inisiatises the preloaded room scene chosen
 	add_child(room) # creates it as a child of mapgen
 	room.position = Vector2(position_x, 0) # moves it to pos
-	return room # returns
+	return room # returns this is reserved for enemy gen
 
 
 func generate_floor(amount_of_rooms):
-	amount_of_rooms = 5
-	print(amount_of_rooms)
-	for i in range(amount_of_rooms):
+	for i in range(amount_of_rooms): # i = room generating e.g i = 1 means it will generate room 1
+		
 		var room_position = i * room_width * tile_size # var to place it
-		if i == 0: # placeds the first elevator
-			var elevator_left = ELEVATOR_LEFT.instantiate()
-			add_child(elevator_left)
-			elevator_left.position = Vector2(room_position,0)
-		if i == amount_of_rooms - 1: # places the last elevator
-			var elevator_right = ELEVATOR_RIGHT.instantiate()
-			add_child(elevator_right)
-			elevator_right.position = Vector2(room_position,0)
-		if i != 0 and i != amount_of_rooms - 1:
+		
+		if i == 0: # placeds the first elevator 
+			var elevator_left = ELEVATOR_LEFT.instantiate()# inisiatises the preloaded room scene chosen
+			add_child(elevator_left)# creates it as a child of mapgen
+			elevator_left.position = Vector2(room_position,0)# moves it to pos
+		
+		if i == amount_of_rooms - 1: # places the last elevator (NOTE: cam curently dose not work at the moment on this and i dont know why)
+			var elevator_right = ELEVATOR_RIGHT.instantiate()# inisiatises the preloaded room scene chosen
+			add_child(elevator_right)# creates it as a child of mapgen
+			elevator_right.position = Vector2(room_position,0)# moves it to pos
+		
+		if i != 0 and i != amount_of_rooms - 1: # gens the normal rooms
 			generate_room(randi_range(0, room_scenes.size() - 1),room_position) # gens room with vars to place it
+			
