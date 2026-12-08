@@ -47,5 +47,6 @@ offset_top = 384.0
 offset_right = 1115.0
 offset_bottom = 424.0
 
+[connection signal="pressed" from="Crank/accept" to="." method="_on_accept_pressed"]
 [connection signal="pressed" from="Crank/Crankbuttondown" to="." method="_on_crankbuttondown_pressed"]
 [connection signal="pressed" from="Crank/Crankbuttonup" to="." method="_on_crankbuttonup_pressed"]
