@@ -169,7 +169,7 @@ wait_time = 0.09
 one_shot = true
 
 [node name="Dash_time" type="Timer" parent="." unique_id=294791345]
-wait_time = 0.2
+wait_time = 0.1
 one_shot = true
 
 [node name="Dash_cooldown" type="Timer" parent="." unique_id=1812263861]

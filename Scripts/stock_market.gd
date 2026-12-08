@@ -1,6 +1,12 @@
 extends CenterContainer
 
+var stockValue = 50.0
+
 func _ready() -> void:
+	var stock := PackedFloat64Array([stockValue])
+	var seconds := PackedFloat64Array([
+		0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+		])
 	# One reading per hour, at the same hours for the three series.
 	var hours := PackedFloat64Array([
 		0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
@@ -20,35 +26,29 @@ func _ready() -> void:
 	])
 
 	var dataset := TauPlot.Dataset.make_shared_x_continuous(
-		PackedStringArray(["Setpoint", "Room", "Outdoor"]),
-		hours,
-		[setpoint, room, outdoor] as Array[PackedFloat64Array]
+		PackedStringArray(["stock"]),
+		seconds,
+		[stock] as Array[PackedFloat64Array]
 	)
 
 	var x_axis := TauAxisConfig.new()
-	x_axis.title = "Hour"
+	x_axis.title = "Second"
 	x_axis.tick_count_preferred = 7
 
 	var y_axis := TauAxisConfig.new()
-	y_axis.title = "Temperature (°C)"
+	y_axis.title = "Stock Value"
 
 	var line_cfg := TauLineConfig.new()
 
 	# The first cycle: the interpolation mode is the shape of a curve between
 	# two samples. One entry per series, in dataset order.
 	line_cfg.interpolation_modes = [
-		# setpoint holds its value until the next change.
-		TauLineConfig.InterpolationMode.STEP_AFTER,
-		# room temperature moves slowly and never jumps.
-		TauLineConfig.InterpolationMode.SMOOTH_MONOTONE,
-		# outdoor temperature is unknown between two readings:
-		# a straight segment says all you know.
 		TauLineConfig.InterpolationMode.LINEAR,
 	]
 
 	# Another cycle: dash length in pixels, with a gap of the same length
 	# between two dashes. 0 draws a solid line.
-	line_cfg.style.dash_lengths_px = [6, 0, 0]
+	line_cfg.style.dash_lengths_px = [0]
 
 	# The area between the curve and the baseline.
 	var area := TauLineFill.new()
@@ -83,3 +83,7 @@ func _ready() -> void:
 	plot.custom_minimum_size = Vector2(800, 500)
 	plot.title = "Thermostat"
 	plot.plot_xy(dataset, config, bindings)
+
+
+func _on_update_timeout() -> void:
+	pass # Replace with function body.

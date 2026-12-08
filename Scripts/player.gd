@@ -7,7 +7,8 @@ var standard_speed = 600
 @export var grav_mod = 75
 @export var base_resistance = 0.5
 @export var air_resistance = 100
-@export var dash_speed = 1000
+@export var dash_speed = 1500
+var speed_modifier = 0 # manages momentum for dashing - currently unused
 
 var current_resistance = base_resistance
 var slippery = false
@@ -58,7 +59,7 @@ func movement() -> void: # movement logic
 	var direction = Input.get_axis("left", "right")
 
 	#velocity.x = move_toward(velocity.x,0,SPEED/100)#/current_resistance) # handles slowdown when no button is pressed
-	velocity.x = direction * SPEED
+	velocity.x = direction * SPEED #+ speed_modifier
 	
 func jump() -> void: # jump logic
 	if current_state == States.GROUNDED or current_state == States.COYOTE: # if is on the floor it will set velocity.y to jumpvel + velocity.y
@@ -76,8 +77,11 @@ func dash() -> void:
 		current_state = States.DASHING
 		
 		var direction = Input.get_vector("left", "right", "up", "down")
+		if velocity.x == 0:
+			direction.x = -1 if anisprite.flip_h else 1 
 		velocity = Vector2(0, 0)
 		velocity = direction.normalized() * Vector2(dash_speed, dash_speed)
+		#speed_modifier = velocity.x - SPEED
 		dash_time.start()
 		
 		#var U_Ddirection = Input.is_action_pressed("up")

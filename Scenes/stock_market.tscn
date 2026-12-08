@@ -14,3 +14,7 @@ layout_mode = 2
 theme_type_variation = &"TauPlot"
 script = ExtResource("2_8cg3d")
 metadata/_custom_type_script = "uid://dnhvsf2wip771"
+
+[node name="Update" type="Timer" parent="." unique_id=1048618509]
+
+[connection signal="timeout" from="Update" to="." method="_on_update_timeout"]
