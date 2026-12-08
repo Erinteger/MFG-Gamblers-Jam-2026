@@ -78,5 +78,8 @@ func _ready() -> void:
 		b.y_axis_id = TauPlot.AxisId.LEFT
 		bindings.append(b)
 
-	$MyPlot.title = "Thermostat"
-	$MyPlot.plot_xy(dataset, config, bindings)
+	var plot = get_node_or_null("TauPlot")
+
+	plot.custom_minimum_size = Vector2(800, 500)
+	plot.title = "Thermostat"
+	plot.plot_xy(dataset, config, bindings)
