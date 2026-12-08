@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://k5vjktgxfq8x"]
 
-[ext_resource type="Script" uid="uid://barbv8r4h8vac" path="res://Scripts/Cam_change_script.gd" id="1_cdhqk"]
+[ext_resource type="Script" uid="uid://cudr3i3r2yvqh" path="res://Scripts/Cam_change_script_elevator.gd" id="1_cdhqk"]
 [ext_resource type="PackedScene" uid="uid://md8mypn6q4lw" path="res://Scenes/Tilemaps/placeholder_tilemap.tscn" id="2_8yd4m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_asbu7"]
