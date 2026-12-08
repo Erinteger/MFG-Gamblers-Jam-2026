@@ -7,8 +7,6 @@ signal hit(type)
 const ELEVATOR_LEFT = preload("uid://bxkl8skfgv5qh")
 const ELEVATOR_RIGHT = preload("uid://k5vjktgxfq8x")
 const TEMPROOM_1 = preload("uid://ijovjk4o1rjq")
-const TEMPROOM_2 = preload("uid://bjidy7f8cbu0t")
-const TEMPROOM_3 = preload("uid://nli5jqdaxfct")
 
 # Room sizes in tILES
 @export var room_width = 20
@@ -22,7 +20,7 @@ var difficulty: int # rezerved
 var amount_of_rooms: int
 
 # Available rooms
-var room_scenes = [TEMPROOM_1, TEMPROOM_2, TEMPROOM_3]
+var room_scenes = [TEMPROOM_1]
 
 
 func _ready() -> void:

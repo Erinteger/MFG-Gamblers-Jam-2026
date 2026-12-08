@@ -5,8 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://vounoyolhg4v" path="res://Scenes/menus/level_change_menu.tscn" id="2_xqh8u"]
 [ext_resource type="PackedScene" uid="uid://ijovjk4o1rjq" path="res://Scenes/Rooms/temproom_1.tscn" id="3_jbk22"]
 [ext_resource type="PackedScene" uid="uid://k5vjktgxfq8x" path="res://Scenes/Rooms/elevator_right.tscn" id="3_xqh8u"]
-[ext_resource type="PackedScene" uid="uid://bjidy7f8cbu0t" path="res://Scenes/Rooms/temproom_2.tscn" id="4_l6a1f"]
-[ext_resource type="PackedScene" uid="uid://nli5jqdaxfct" path="res://Scenes/Rooms/temproom_3.tscn" id="5_l6a1f"]
 
 [node name="Map gen" type="Node2D" unique_id=199749677]
 script = ExtResource("1_yvtpi")
@@ -22,14 +20,6 @@ visible = false
 position = Vector2(0, 848)
 
 [node name="Temproom1" parent="." unique_id=574451529 instance=ExtResource("3_jbk22")]
-visible = false
-position = Vector2(0, 865)
-
-[node name="Temproom_2" parent="." unique_id=952403703 instance=ExtResource("4_l6a1f")]
-visible = false
-position = Vector2(0, 865)
-
-[node name="Temproom 3" parent="." unique_id=33489786 instance=ExtResource("5_l6a1f")]
 visible = false
 position = Vector2(0, 865)
 
