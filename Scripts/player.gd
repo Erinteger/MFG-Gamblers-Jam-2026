@@ -109,8 +109,9 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("jump"):
 		jump()
-	if not (current_state == States.JUMPING and Input.is_action_pressed("jump")) :#and (not current_state == States.DASHING): # This allows for variable jump height
-		velocity += Vector2(0,get_gravity().y/grav_mod)
+	if current_state != States.DASHING:
+		if not (current_state == States.JUMPING and Input.is_action_pressed("jump")) :#and (not current_state == States.DASHING): # This allows for variable jump height
+			velocity += Vector2(0,get_gravity().y/grav_mod)
 	if Input.is_action_just_pressed("dash"):
 		dash()
 	if current_state != States.DASHING:
