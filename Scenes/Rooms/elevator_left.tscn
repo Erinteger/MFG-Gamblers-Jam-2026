@@ -20,3 +20,5 @@ position = Vector2(640, 352)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player detector" unique_id=871995927]
 position = Vector2(638, 350.5)
 shape = SubResource("RectangleShape2D_asbu7")
+
+[connection signal="body_entered" from="player detector" to="." method="_on_player_detector_body_entered"]

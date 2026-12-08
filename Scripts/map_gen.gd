@@ -41,8 +41,8 @@ func generate_room(room_chosen, position_x):
 
 
 func generate_floor(amount_of_rooms):
-	#amount_of_rooms = 5
-	#print(amount_of_rooms)
+	amount_of_rooms = 5
+	print(amount_of_rooms)
 	for i in range(amount_of_rooms): # i = room generating e.g i = 1 means it will generate room 1
 		
 		var room_position = i * room_width * tile_size # var to place it
