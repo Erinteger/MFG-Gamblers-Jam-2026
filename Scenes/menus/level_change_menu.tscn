@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://vounoyolhg4v"]
 
 [ext_resource type="Script" uid="uid://boe1slcrsth8v" path="res://Scripts/level_change_menu.gd" id="1_75ori"]
+[ext_resource type="PackedScene" uid="uid://cd5uruid75vid" path="res://Scenes/stock_market.tscn" id="2_gg65w"]
 
 [node name="level change menu" type="Control" unique_id=1947175970]
 layout_mode = 3
@@ -46,6 +47,13 @@ offset_left = 925.0
 offset_top = 384.0
 offset_right = 1115.0
 offset_bottom = 424.0
+
+[node name="Stock Market" parent="." unique_id=371831517 instance=ExtResource("2_gg65w")]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 53.0
+offset_right = 446.0
+offset_bottom = 295.0
 
 [connection signal="pressed" from="Crank/accept" to="." method="_on_accept_pressed"]
 [connection signal="pressed" from="Crank/Crankbuttondown" to="." method="_on_crankbuttondown_pressed"]

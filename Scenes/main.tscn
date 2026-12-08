@@ -11,3 +11,5 @@
 position = Vector2(245, 146)
 collision_layer = 2
 collision_mask = 3
+
+[connection signal="hit" from="Map gen" to="Player" method="_on_hit_enemy"]

@@ -35,3 +35,4 @@ position = Vector2(0, 865)
 
 [connection signal="playerentered" from="Elevator left" to="level change menu" method="_on_elevator_left_playerentered"]
 [connection signal="playerentered" from="Elevator right" to="level change menu" method="_on_elevator_right_playerentered"]
+[connection signal="hit" from="Temproom1" to="." method="_on_temproom_1_hit"]

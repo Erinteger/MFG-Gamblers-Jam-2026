@@ -10,23 +10,6 @@ func _ready() -> void:
 	var seconds := PackedFloat64Array([
 		0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 		])
-	# One reading per hour, at the same hours for the three series.
-	var hours := PackedFloat64Array([
-		0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
-		12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
-	])
-	var setpoint := PackedFloat64Array([
-		17.0, 17.0, 17.0, 17.0, 17.0, 17.0, 20.5, 20.5, 20.5, 18.0, 18.0, 18.0,
-		18.0, 18.0, 18.0, 18.0, 18.0, 21.0, 21.0, 21.0, 21.0, 21.0, 17.0, 17.0,
-	])
-	var room := PackedFloat64Array([
-		17.4, 17.2, 17.1, 17.0, 17.0, 16.9, 17.3, 19.1, 20.3, 20.1, 19.2, 18.5,
-		18.2, 18.1, 18.3, 18.4, 18.3, 18.9, 20.2, 20.9, 21.0, 20.8, 19.9, 18.6,
-	])
-	var outdoor := PackedFloat64Array([
-		4.0, 3.5, 3.1, 2.8, 2.6, 2.9, 3.8, 5.2, 7.0, 8.8, 10.3, 11.6,
-		12.5, 13.1, 13.4, 13.0, 12.1, 10.6, 9.0, 7.6, 6.5, 5.7, 5.0, 4.4,
-	])
 
 	var dataset := TauPlot.Dataset.make_shared_x_continuous(
 		PackedStringArray(["stock"]),
@@ -84,10 +67,6 @@ func _ready() -> void:
 
 	var plot = get_node_or_null("TauPlot")
 
-	plot.custom_minimum_size = Vector2(800, 500)
-	plot.title = "Thermostat"
+	plot.custom_minimum_size = Vector2(600, 400)
+	plot.title = "Stocks"
 	plot.plot_xy(dataset, config, bindings)
-
-
-func _on_update_timeout() -> void:
-	pass # Replace with function body.
