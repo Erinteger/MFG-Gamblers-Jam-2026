@@ -3,7 +3,10 @@ extends CenterContainer
 var stockValue = 50.0
 
 func _ready() -> void:
-	var stock := PackedFloat64Array([stockValue])
+	var stock := PackedFloat64Array([
+		50.0, 51.0, 49.0, 52.0, 53.0,
+		51.0, 54.0, 55.0, 53.0, 56.0, 58.0
+		])
 	var seconds := PackedFloat64Array([
 		0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 		])
@@ -30,6 +33,7 @@ func _ready() -> void:
 		seconds,
 		[stock] as Array[PackedFloat64Array]
 	)
+
 
 	var x_axis := TauAxisConfig.new()
 	x_axis.title = "Second"
