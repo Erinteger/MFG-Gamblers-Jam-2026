@@ -1,20 +1,16 @@
 [gd_scene format=3 uid="uid://cd5uruid75vid"]
 
 [ext_resource type="Script" uid="uid://da6rhqymvl6i1" path="res://Scripts/stock_market.gd" id="1_r8ss1"]
+[ext_resource type="Script" uid="uid://dnhvsf2wip771" path="res://addons/tau-plot/plot/plot.gd" id="2_8cg3d"]
 
-[node name="Stock Market" type="Control" unique_id=1229284631]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Stock Market" type="CenterContainer" unique_id=371831517]
+offset_right = 1289.0
+offset_bottom = 719.0
 script = ExtResource("1_r8ss1")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1252955291]
-layout_mode = 0
-offset_right = 228.0
-offset_bottom = 111.0
-color = Color(0, 0, 0, 1)
-
-[node name="Update" type="Timer" parent="." unique_id=1920188889]
-
-[connection signal="timeout" from="Update" to="." method="_on_update_timeout"]
+[node name="TauPlot" type="PanelContainer" parent="." unique_id=76914401]
+clip_contents = true
+layout_mode = 2
+theme_type_variation = &"TauPlot"
+script = ExtResource("2_8cg3d")
+metadata/_custom_type_script = "uid://dnhvsf2wip771"
