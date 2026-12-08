@@ -7,8 +7,11 @@ var standard_speed = 600
 @export var grav_mod = 75
 @export var base_resistance = 0.5
 @export var air_resistance = 100
+
 var current_resistance = base_resistance
 var slippery = false
+var can_dash = true
+
 # cyote and jump based varables
 var jumping = false # if not jumping it will create gavity, else it is ether on the floor or in cyote time
 @onready var cyote_timer = $Cyote_time
@@ -25,10 +28,14 @@ var health = 3
 #animation handling
 @onready var anisprite = $AnimatedSprite2D
 @onready var dash_time: Timer = $Dash_time
+@onready var dash_cooldown: Timer = $Dash_cooldown
 
 func _on_dash_time_timeout() -> void:
 	current_state = States.GROUNDED
 	SPEED = standard_speed
+	
+func _on_dash_cooldown_timeout() -> void:
+	can_dash = true
 	
 
 
@@ -60,17 +67,16 @@ func jump() -> void: # jump logic
 		
 		
 func dash() -> void:
-	if current_state == States.DASHING:
-		pass
-	else:
+	if can_dash:
+		can_dash = false
+		dash_cooldown.start()
 		current_state = States.DASHING
-		var L_Rdirection = Input.get_axis("left", "right")
 		var U_Ddirection = Input.is_action_pressed("up")
 		if U_Ddirection and velocity.y < 0:
 			velocity.y = 0
 			velocity.y -= 1000
 		dash_time.start()
-		SPEED = 1000	
+		SPEED = 20000
 
 
 
@@ -85,7 +91,7 @@ func _on_cyote_time_timeout() -> void: # called when coyote time ends
 	
 func _physics_process(delta: float) -> void:
 	check_state()
-	
+	print(can_dash)
 	if velocity.x > 0: # Manages sprite facing direction
 		anisprite.flip_h = false
 	elif velocity.x < 0:
@@ -97,7 +103,7 @@ func _physics_process(delta: float) -> void:
 		jump()
 	if not (current_state == States.JUMPING and Input.is_action_pressed("up")) :#and (not current_state == States.DASHING): # This allows for variable jump height
 		velocity += Vector2(0,get_gravity().y/grav_mod)
-	if Input.is_action_pressed("dash"):
+	if Input.is_action_just_pressed("dash"):
 		dash()
 	movement()
 	
@@ -118,7 +124,7 @@ func _physics_process(delta: float) -> void:
 			if velocity.x != 0:
 				current_resistance = air_resistance
 		States.DASHING:
-			velocity.x = clamp(velocity.x, -1000,1000)
+			velocity.x = clamp(velocity.x, -1500,1500)
 
 			#velocity.y = 0 # stops player from falling when dashing
 		States.GROUNDED:
