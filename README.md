@@ -9,7 +9,7 @@
 <li>Jake (<a href="https://github.com/pauldatato">pauldatato</a>)</li>
 <li>Alex (<a href="https://github.com/alexandermarosz12-gif">alexandermarosz12-gif</a>)</li>
 <li>Ethan (<a href="https://github.com/Cliff-Warden">Cliff-Warden</a>)</li>
-<li>Dare (Kingbot2000)</li>
+<li>Dare (<a href="https://github.com/kingbot2000">kingbot2000</a>)</li>
 </ul>
 <p>&nbsp;</p>
 <p>note - we need to update credits at some point to add more info and link somewhere</p>
