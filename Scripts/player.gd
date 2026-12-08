@@ -77,7 +77,7 @@ func dash() -> void:
 		current_state = States.DASHING
 		
 		var direction = Input.get_vector("left", "right", "up", "down")
-		if velocity.x == 0:
+		if velocity.x == 0 and not Input.is_action_pressed("up"):
 			direction.x = -1 if anisprite.flip_h else 1 
 		velocity = Vector2(0, 0)
 		velocity = direction.normalized() * Vector2(dash_speed, dash_speed)
