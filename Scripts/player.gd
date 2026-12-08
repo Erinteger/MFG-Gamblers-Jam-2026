@@ -32,8 +32,10 @@ var health = 3
 @onready var dash_cooldown: Timer = $Dash_cooldown
 
 func _on_dash_time_timeout() -> void:
-	current_state = States.GROUNDED
-	SPEED = standard_speed
+	if is_on_floor():
+		current_state = States.GROUNDED
+	else:
+		current_state = States.FALLING
 	
 func _on_dash_cooldown_timeout() -> void:
 	can_dash = true
@@ -111,7 +113,8 @@ func _physics_process(delta: float) -> void:
 		velocity += Vector2(0,get_gravity().y/grav_mod)
 	if Input.is_action_just_pressed("dash"):
 		dash()
-	movement()
+	if current_state != States.DASHING:
+		movement()
 	
 	# Chaning stuff based on the current state (clamp amount, animations, resistance)
 	
