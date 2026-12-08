@@ -26,7 +26,7 @@ signal damagetaken(health)
 enum States  { GROUNDED, DEAD, JUMPING, FALLING, COYOTE, DASHING }
 var current_state = States.FALLING
 var health = 3
-
+var score = 0
 #animation handling
 @onready var anisprite = $AnimatedSprite2D
 @onready var dash_time: Timer = $Dash_time
@@ -180,3 +180,8 @@ func heal() -> void:
 		#current_state = States.GROUNDED
 	#else:
 		#current_state = States.FALLING
+
+
+func _on_hit_enemy(type: Variant) -> void:
+	if type == "SQUISH":
+		score+=3

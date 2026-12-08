@@ -28,3 +28,12 @@ shape = SubResource("CapsuleShape2D_gu212")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1728818438]
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="PlayerDetect" type="RayCast2D" parent="." unique_id=1584819701]
+target_position = Vector2(0, -30)
+
+[node name="RayLeft" type="RayCast2D" parent="." unique_id=1133182416]
+target_position = Vector2(-52, 0)
+
+[node name="RayRight" type="RayCast2D" parent="." unique_id=1535148437]
+target_position = Vector2(52, 0)

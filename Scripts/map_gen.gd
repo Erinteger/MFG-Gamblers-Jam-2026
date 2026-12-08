@@ -1,5 +1,7 @@
 extends Node2D
 
+
+signal hit(type)
 # Preloads all room scenes
 
 const ELEVATOR_LEFT = preload("uid://bxkl8skfgv5qh")
@@ -70,3 +72,7 @@ func generate_floor(amount_of_rooms):
 		if i != 0 and i != amount_of_rooms - 1: # gens the normal rooms
 			generate_room(false ,randi_range(0, room_scenes.size() - 1),room_position) # gens room with vars to place it
 			
+
+
+func _on_temproom_1_hit(type: Variant) -> void:
+	hit.emit(type)
