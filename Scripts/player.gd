@@ -49,6 +49,9 @@ func jump() -> void: # jump logic
 		velocity.y = 0 # cancels out gravity for coyote time
 		velocity += Vector2(0,-JUMP_VELOCITY)
 		
+func gravity(delta) -> void:
+	velocity += get_gravity() * delta
+		
 func _on_cyote_time_timeout() -> void: # called when coyote time ends
 	if current_state == States.COYOTE: # stops coyote time once timer runs out
 		current_state = States.FALLING
@@ -73,15 +76,15 @@ func _physics_process(delta: float) -> void:
 	
 	match current_state:
 		States.FALLING:
-			velocity += get_gravity() * delta
+			gravity(delta)
 			velocity.x = clamp(velocity.x, -750,750)
 			anisprite.play("Fall")
 		States.COYOTE:
-			velocity += get_gravity() * delta # coyote time is functionally the same as falling
+			gravity(delta) # coyote time is functionally the same as falling
 			velocity.x = clamp(velocity.x, -750,750)
 			anisprite.play("Fall")
 		States.JUMPING:
-			velocity += get_gravity() * delta
+			gravity(delta)
 			velocity.x = clamp(velocity.x, -750,750)
 			if velocity.x != 0:
 				current_resistance = air_resistance
