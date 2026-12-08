@@ -59,7 +59,7 @@ func movement() -> void: # movement logic
 	var direction = Input.get_axis("left", "right")
 
 	#velocity.x = move_toward(velocity.x,0,SPEED/100)#/current_resistance) # handles slowdown when no button is pressed
-	velocity.x = direction * SPEED #+ speed_modifier
+	velocity.x = direction * (SPEED + speed_modifier)
 	
 func jump() -> void: # jump logic
 	if current_state == States.GROUNDED or current_state == States.COYOTE: # if is on the floor it will set velocity.y to jumpvel + velocity.y
@@ -81,7 +81,7 @@ func dash() -> void:
 			direction.x = -1 if anisprite.flip_h else 1 
 		velocity = Vector2(0, 0)
 		velocity = direction.normalized() * Vector2(dash_speed, dash_speed)
-		#speed_modifier = velocity.x - SPEED
+		speed_modifier = velocity.x - SPEED
 		dash_time.start()
 		
 		#var U_Ddirection = Input.is_action_pressed("up")
