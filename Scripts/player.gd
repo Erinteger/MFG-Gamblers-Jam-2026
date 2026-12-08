@@ -7,6 +7,7 @@ var standard_speed = 600
 @export var grav_mod = 75
 @export var base_resistance = 0.5
 @export var air_resistance = 100
+@export var dash_speed = 1000
 
 var current_resistance = base_resistance
 var slippery = false
@@ -71,12 +72,18 @@ func dash() -> void:
 		can_dash = false
 		dash_cooldown.start()
 		current_state = States.DASHING
-		var U_Ddirection = Input.is_action_pressed("up")
-		if U_Ddirection and velocity.y < 0:
-			velocity.y = 0
-			velocity.y -= 1000
+		
+		var direction = Input.get_vector("left", "right", "up", "down")
+		velocity = Vector2(0, 0)
+		velocity = direction.normalized() * Vector2(dash_speed, dash_speed)
 		dash_time.start()
-		SPEED = 20000
+		
+		#var U_Ddirection = Input.is_action_pressed("up")
+		#if U_Ddirection:
+			#velocity.y = 0
+			#velocity.y -= 1000
+		#dash_time.start()
+		#SPEED = 20000
 
 
 
@@ -91,7 +98,6 @@ func _on_cyote_time_timeout() -> void: # called when coyote time ends
 	
 func _physics_process(delta: float) -> void:
 	check_state()
-	print(can_dash)
 	if velocity.x > 0: # Manages sprite facing direction
 		anisprite.flip_h = false
 	elif velocity.x < 0:
@@ -99,9 +105,9 @@ func _physics_process(delta: float) -> void:
 	
 	# Movement
 	
-	if Input.is_action_just_pressed("up"):
+	if Input.is_action_just_pressed("jump"):
 		jump()
-	if not (current_state == States.JUMPING and Input.is_action_pressed("up")) :#and (not current_state == States.DASHING): # This allows for variable jump height
+	if not (current_state == States.JUMPING and Input.is_action_pressed("jump")) :#and (not current_state == States.DASHING): # This allows for variable jump height
 		velocity += Vector2(0,get_gravity().y/grav_mod)
 	if Input.is_action_just_pressed("dash"):
 		dash()
@@ -124,7 +130,8 @@ func _physics_process(delta: float) -> void:
 			if velocity.x != 0:
 				current_resistance = air_resistance
 		States.DASHING:
-			velocity.x = clamp(velocity.x, -1500,1500)
+			#velocity.x = clamp(velocity.x, -1500,1500)
+			velocity.y = clamp(velocity.y, -1500, 1500)
 
 			#velocity.y = 0 # stops player from falling when dashing
 		States.GROUNDED:
