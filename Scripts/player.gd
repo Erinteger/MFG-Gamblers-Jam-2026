@@ -5,29 +5,101 @@ extends CharacterBody2D
 @export var JUMP_VELOCITY = 1000.0
 @export var grav_mod = 75
 @export var base_resistance = 10
+@export var air_resistance = 100
 var current_resistance = base_resistance
-# cyote and jump baced varables
+# cyote and jump based varables
 var jumping = false # if not jumping it will create gavity, else it is ether on the floor or in cyote time
-@onready var cyote_timer = $"Cyote_time"
+@onready var cyote_timer = $Cyote_time
+var canCoyote = false
 
-#signal for health to com to game menu
+#signal for health to come to the game menu
 signal damagetaken(health)
 
 # alive dead state + health
-enum States  { IDLE, DEAD, JUMPING, WALKING, DASHING, DASH_CHARGE }
-var Current_state = States.IDLE
+enum States  { GROUNDED, DEAD, JUMPING, FALLING, COYOTE, DASHING }
+var current_state = States.FALLING
 var health = 3
 
 #animation handling
 @onready var anisprite = $AnimatedSprite2D
 @onready var dash_time: Timer = $Dash_time
 
+func check_state() -> void: # Updates state depending on whether mole is grounded or can access coyote time
+	if current_state != States.DASHING:
+		if is_on_floor():
+			current_state = States.GROUNDED
+		elif canCoyote:
+			current_state = States.COYOTE
+			cyote_timer.start()
+			canCoyote = false
+		elif current_state == States.JUMPING and velocity.y >= 0:
+			current_state = States.FALLING
+		
+			
+func movement() -> void: # movement logic
+	var direction = Input.get_axis("left", "right")
+	velocity.x += direction * SPEED
+	velocity.x = move_toward(velocity.x,0,SPEED/current_resistance) # handles slowdown when no button is pressed
+	
+func jump() -> void: # jump logic
+	if current_state == States.GROUNDED or current_state == States.COYOTE: # if is on the floor it will set velocity.y to jumpvel + velocity.y
+		anisprite.play("Jump")
+		canCoyote = false
+		current_state = States.JUMPING
+		velocity.y = 0 # cancels out gravity for coyote time
+		velocity += Vector2(0,-JUMP_VELOCITY)
+		
+func _on_cyote_time_timeout() -> void: # called when coyote time ends
+	if current_state == States.COYOTE: # stops coyote time once timer runs out
+		current_state = States.FALLING
+	
+func _physics_process(delta: float) -> void:
+	check_state()
+	
+	if velocity.x > 0: # Manages sprite facing direction
+		anisprite.flip_h = false
+	elif velocity.x < 0:
+		anisprite.flip_h = true
+	
+	# Movement
+	
+	if Input.is_action_just_pressed("up"):
+		jump()
+	if not (current_state == States.JUMPING and Input.is_action_pressed("up")): # This allows for variable jump height
+		velocity += Vector2(0,get_gravity().y/grav_mod)
+	movement()
+	
+	# Chaning stuff based on the current state (clamp amount, animations, resistance)
+	
+	match current_state:
+		States.FALLING:
+			velocity += get_gravity() * delta
+			velocity.x = clamp(velocity.x, -750,750)
+			anisprite.play("Fall")
+		States.COYOTE:
+			velocity += get_gravity() * delta # coyote time is functionally the same as falling
+			velocity.x = clamp(velocity.x, -750,750)
+			anisprite.play("Fall")
+		States.JUMPING:
+			velocity += get_gravity() * delta
+			velocity.x = clamp(velocity.x, -750,750)
+			if velocity.x != 0:
+				current_resistance = air_resistance
+		States.DASHING:
+			velocity.y = 0 # stops player from falling when dashing
+		States.GROUNDED:
+			cyote_timer.stop() # ends coyote timer early if becoming grounded before it ends
+			canCoyote = true
+			velocity.x = clamp(velocity.x, -600, 600)
+			current_resistance = base_resistance
+			if velocity.x != 0:
+				anisprite.play("Run")
+			else:
+				anisprite.play("Idle")
 
- 
+	move_and_slide()
 
-#---------------------------------
-# damage health and DEATH
-#---------------------------------
+# Health and death logic
 
 func damage() -> void:
 	if health > 0:
@@ -35,90 +107,21 @@ func damage() -> void:
 		damagetaken.emit(health)
 		#will add dammage direction eventually
 		if health == 0:
-			Current_state = States.DEAD # death logic goes here
+			current_state = States.DEAD # death logic goes here
 
 func heal() -> void:
 	health += 1
-#---------------------------------
-# main pysics prosses and movement
-#---------------------------------
-func jump():
-	anisprite.play("Jump_start")
-	if is_on_floor(): # if is on the floor it will set velocity.y to jumpvel + velocity.y 
-		velocity += Vector2(0,-JUMP_VELOCITY)
-	if not is_on_floor() and cyote_timer.time_left>0: # does the same for cyote time and cancles gravty
-		velocity.y = 0
-		velocity += Vector2(0,-JUMP_VELOCITY)
-	cyote_timer.stop() # stops timer as to not run in background and to stop repeated 
-	
-func _physics_process(delta: float) -> void:
-	print(velocity.x)
-	if Current_state != States.DEAD:
-		if ((not is_on_floor()) or (not cyote_timer.time_left>0)): # checks if cyote time is not 0 and not on floor then will aply grav, else cyote
-			velocity += get_gravity() * delta
-		else:
-			cyote_timer.start()
-			
-		if not is_on_floor(): 
-			#Current_state = States.IDLE
-			if Input.is_action_pressed("left") or Input.is_action_pressed("right"):
-				current_resistance = 100
-			else:
-				current_resistance = base_resistance
-		else:
-			if velocity.x == 0:
-				Current_state = States.IDLE
-			elif Current_state != States.DASHING:
-				Current_state = States.WALKING
-			current_resistance = base_resistance
-					
-		if Input.is_action_just_pressed("up"): # calls jump on control "up"
-			Current_state = States.JUMPING
-			jump()
-		if not (Current_state == States.JUMPING and Input.is_action_pressed("up")): # This allows for variable jump height
-			velocity += Vector2(0,get_gravity().y/grav_mod)
-		
-		
-		
-		
-		
-		var direction = Input.get_axis("left","right") # gets axis for sprite direction
-		if Input.is_action_pressed("dash"):
-			
-			Current_state = States.DASHING
-			velocity.x += 0.0001 * direction
-			print("Dash")
-		if direction:
-			velocity.x += direction * SPEED
-			if direction>0:
-				#if Current_state != States.JUMPING or Current_state != States.DASHING:
-					#anisprite.play("Run")
-				anisprite.flip_h = false
-			elif direction<0:
-				#anisprite.play("Run")
-				anisprite.flip_h = true
-		#print(velocity.x)
-		#print(SPEED)
-		#print(current_resistance)
-		velocity.x = move_toward(velocity.x,0,SPEED/current_resistance) # handles slowdown when no button is pressed
-		
-			
-		match Current_state:
-			States.IDLE:
-				anisprite.play("Idle")
-			States.DEAD:
-				var temp = clamp(velocity.x, -0.01, 0.01)
-				velocity.x = temp
-			States.JUMPING:
-				var temp = clamp(velocity.x, -750,750)
-				velocity.x = temp
-			States.DASHING:
-				var temp = clamp(velocity.x, -1000, 1000)
-				velocity.x = temp
-			States.WALKING:
-				anisprite.play("Run")
-				var temp = clamp(velocity.x, -600, 600)
-				velocity.x = temp
-			States.DASH_CHARGE:
-				velocity = Vector2(0,0)
-		move_and_slide()
+
+# old dash logic I need to recreate
+
+#func dash(direction) -> void:
+	#current_state = States.DASHING
+	#velocity.x += 0.0005 * direction
+	#velocity.y = 0
+	#print("Dash")
+	#dash_time.start()
+	#await dash_time.timeout
+	#if is_on_floor():
+		#current_state = States.GROUNDED
+	#else:
+		#current_state = States.FALLING
