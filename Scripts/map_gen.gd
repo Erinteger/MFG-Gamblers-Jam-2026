@@ -1,7 +1,9 @@
 extends Node2D
 
 # Preloads all room scenes
-const ELEVATOR = preload("uid://bxkl8skfgv5qh")
+
+const ELEVATOR_LEFT = preload("uid://bxkl8skfgv5qh")
+const ELEVATOR_RIGHT = preload("uid://k5vjktgxfq8x")
 const TEMPROOM_1 = preload("uid://ijovjk4o1rjq")
 const TEMPROOM_2 = preload("uid://bjidy7f8cbu0t")
 const TEMPROOM_3 = preload("uid://nli5jqdaxfct")
@@ -39,6 +41,17 @@ func generate_room(room_chosen, position_x):
 
 
 func generate_floor(amount_of_rooms):
+	amount_of_rooms = 5
+	print(amount_of_rooms)
 	for i in range(amount_of_rooms):
 		var room_position = i * room_width * tile_size # var to place it
-		generate_room(randi_range(0, room_scenes.size() - 1),room_position) # gens room with vars to place it
+		if i == 0: # placeds the first elevator
+			var elevator_left = ELEVATOR_LEFT.instantiate()
+			add_child(elevator_left)
+			elevator_left.position = Vector2(room_position,0)
+		if i == amount_of_rooms - 1: # places the last elevator
+			var elevator_right = ELEVATOR_RIGHT.instantiate()
+			add_child(elevator_right)
+			elevator_right.position = Vector2(room_position,0)
+		if i != 0 and i != amount_of_rooms - 1:
+			generate_room(randi_range(0, room_scenes.size() - 1),room_position) # gens room with vars to place it
