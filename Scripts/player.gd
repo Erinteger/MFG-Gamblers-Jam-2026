@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 # vars for movement. mesured in pixels per second (assumed)
 @export var SPEED = 600.0
+var standard_speed = 600
 @export var JUMP_VELOCITY = 1000.0
 @export var grav_mod = 75
 @export var base_resistance = 0.5
@@ -27,6 +28,8 @@ var health = 3
 
 func _on_dash_time_timeout() -> void:
 	current_state = States.GROUNDED
+	SPEED = standard_speed
+	
 
 
 func check_state() -> void: # Updates state depending on whether mole is grounded or can access coyote time
@@ -43,9 +46,9 @@ func check_state() -> void: # Updates state depending on whether mole is grounde
 			
 func movement() -> void: # movement logic
 	var direction = Input.get_axis("left", "right")
+
+	#velocity.x = move_toward(velocity.x,0,SPEED/100)#/current_resistance) # handles slowdown when no button is pressed
 	velocity.x = direction * SPEED
-	if slippery:
-		velocity.x = move_toward(velocity.x,0,SPEED/100)#/current_resistance) # handles slowdown when no button is pressed
 	
 func jump() -> void: # jump logic
 	if current_state == States.GROUNDED or current_state == States.COYOTE: # if is on the floor it will set velocity.y to jumpvel + velocity.y
@@ -60,26 +63,20 @@ func dash() -> void:
 	if current_state == States.DASHING:
 		pass
 	else:
-			
 		current_state = States.DASHING
 		var L_Rdirection = Input.get_axis("left", "right")
 		var U_Ddirection = Input.is_action_pressed("up")
 		if U_Ddirection and velocity.y < 0:
-			print("Dash up")
 			velocity.y = 0
 			velocity.y -= 1000
 		dash_time.start()
-		
-		velocity.x += 1000 * L_Rdirection
-	
+		SPEED = 1000	
 
 
 
 
 
 func gravity(delta) -> void:
-	print("Grav")
-	print(velocity.x)
 	velocity += get_gravity() * delta
 		
 func _on_cyote_time_timeout() -> void: # called when coyote time ends

@@ -170,6 +170,7 @@ one_shot = true
 
 [node name="Dash_time" type="Timer" parent="." unique_id=294791345]
 wait_time = 0.2
+one_shot = true
 
 [connection signal="timeout" from="Cyote_time" to="." method="_on_cyote_time_timeout"]
 [connection signal="timeout" from="Dash_time" to="." method="_on_dash_time_timeout"]
