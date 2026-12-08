@@ -4,8 +4,9 @@ extends Node2D
 const ELEVATOR = preload("uid://bxkl8skfgv5qh")
 const TEMPROOM_1 = preload("uid://ijovjk4o1rjq")
 const TEMPROOM_2 = preload("uid://bjidy7f8cbu0t")
+const TEMPROOM_3 = preload("uid://nli5jqdaxfct")
 
-# Room sizes in tiles
+# Room sizes in tILES
 @export var room_width = 20
 @export var room_height = 16
 
@@ -17,7 +18,7 @@ var difficulty: int # rezerved
 var amount_of_rooms: int
 
 # Available rooms
-var room_scenes = [TEMPROOM_1, TEMPROOM_2]
+var room_scenes = [TEMPROOM_1, TEMPROOM_2, TEMPROOM_3]
 
 
 func _ready() -> void:
