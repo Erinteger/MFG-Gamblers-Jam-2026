@@ -58,12 +58,12 @@ func _ready() -> void:
 	var area := TauLineFill.new()
 	area.fill_mode = TauLineFill.FillMode.TO_BASELINE
 	area.fill_baseline = 10.0
-	area.color = Color(0.2, 0.7, 0.55)
+	area.color = Color(0.2, 0.698, 0.0, 1.0)
 	area.alpha = 0.25
 
 	# fills is a cycle as well: it takes one entry per series.
 	# Only the outdoor temperature curve is filled.
-	line_cfg.style.fills = [null, null, area]
+	line_cfg.style.fills = [null]
 
 	var pane := TauPaneConfig.new()
 	pane.y_left_axis = y_axis
