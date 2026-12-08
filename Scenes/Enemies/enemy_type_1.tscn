@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://084pry0mx5io"]
+
+[ext_resource type="Script" uid="uid://bt1thjm5u58co" path="res://Scripts/enemy_type_1.gd" id="1_jgb1p"]
+[ext_resource type="Texture2D" uid="uid://dah7xvlvlwhyk" path="res://Assets/Sprites/starry.png" id="2_afbmj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gu212"]
+height = 36.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_afbmj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="EnemyType1" type="CharacterBody2D" unique_id=1091738770]
+collision_mask = 3
+script = ExtResource("1_jgb1p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=403371143]
+position = Vector2(0, 10)
+shape = SubResource("CapsuleShape2D_gu212")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1728818438]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
