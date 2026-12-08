@@ -16,6 +16,8 @@ tile_map_data = PackedByteArray("AAAAAAEAAAAEAAAAAAAAAAIAAAAEAAAAAAAAAAMAAAAEAAA
 position = Vector2(640, 352)
 
 [node name="player detector" type="Area2D" parent="." unique_id=1693561175]
+collision_layer = 2
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player detector" unique_id=871995927]
 position = Vector2(638, 350.5)
