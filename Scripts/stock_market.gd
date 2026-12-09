@@ -1,6 +1,8 @@
 extends CenterContainer
 
 var stockValue = 50.0
+var modifierUbound = 0.0
+var modifierLbound = 0.0
 
 func _ready() -> void:
 	var stock := PackedFloat64Array([
