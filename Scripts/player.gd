@@ -37,6 +37,7 @@ var score = 0
 
 @onready var attack_timer = $Attack_timer
 @onready var attack_box = $attack_hitbox/CollisionShape2D
+@onready var attack_box_offset = attack_box.position.x # allows for moving the attack box to oposite side
 var can_attack = true
 
 func _on_dash_time_timeout() -> void:
@@ -124,8 +125,10 @@ func _physics_process(delta: float) -> void:
 		check_state()
 		if velocity.x > 0: # Manages sprite facing direction
 			anisprite.flip_h = false
+			attack_box.position.x = attack_box_offset
 		elif velocity.x < 0:
 			anisprite.flip_h = true
+			attack_box.position.x = -(attack_box_offset)
 		
 		# Movement
 		
