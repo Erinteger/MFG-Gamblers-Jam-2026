@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 # vars for movement. mesured in pixels per second (assumed)
 @export var SPEED = 600.0
-var standard_speed = 600
+var standard_speed = SPEED
 @export var JUMP_VELOCITY = 1000.0
 @export var grav_mod = 75
 @export var base_resistance = 0.5
@@ -13,7 +13,7 @@ var speed_modifier = 0 # manages momentum for dashing - currently unused
 var current_resistance = base_resistance
 var slippery = false
 var can_dash = true
-var generate = false
+var generate = false # True once main menu is exited
 
 # cyote and jump based varables
 var jumping = false # if not jumping it will create gavity, else it is ether on the floor or in cyote time
@@ -24,7 +24,7 @@ var canCoyote = false
 signal damagetaken(health)
 
 # alive dead state + health
-enum States  { GROUNDED, DEAD, JUMPING, FALLING, COYOTE, DASHING }
+enum States  { GROUNDED, DEAD, JUMPING, FALLING, COYOTE, DASHING, ATTACK }
 var current_state = States.FALLING
 var health = 3
 var score = 0
@@ -32,6 +32,12 @@ var score = 0
 @onready var anisprite = $AnimatedSprite2D
 @onready var dash_time: Timer = $Dash_time
 @onready var dash_cooldown: Timer = $Dash_cooldown
+
+# attack variables
+
+@onready var attack_timer = $Attack_timer
+@onready var attack_box = $attack_hitbox/CollisionShape2D
+var can_attack = true
 
 func _on_dash_time_timeout() -> void:
 	if is_on_floor():
@@ -90,13 +96,25 @@ func dash() -> void:
 		#dash_time.start()
 		#SPEED = 20000
 
-
-
-
-
 func gravity(delta) -> void:
 	velocity += get_gravity() * delta
-		
+
+func attack() -> void:
+	current_state = States.ATTACK
+	can_attack = false
+	anisprite.play("Attack")
+	attack_box.disabled = false
+	attack_timer.start()
+	await attack_timer.timeout
+	check_state()
+	attack_box.disabled = true
+	await get_tree().create_timer(1).timeout # attack cooldown
+	can_attack = true
+
+func _on_attack_hitbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemy"):
+		body.die()
+
 func _on_cyote_time_timeout() -> void: # called when coyote time ends
 	if current_state == States.COYOTE: # stops coyote time once timer runs out
 		current_state = States.FALLING
@@ -120,6 +138,8 @@ func _physics_process(delta: float) -> void:
 			dash()
 		if current_state != States.DASHING:
 			movement()
+		if Input.is_action_just_pressed("attack") and current_state == States.GROUNDED and can_attack:
+			attack()
 		
 		# Chaning stuff based on the current state (clamp amount, animations, resistance)
 		

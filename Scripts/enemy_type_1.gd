@@ -11,8 +11,6 @@ var direction = 1
 
 signal hit(type)
 
-
-
 func _physics_process(delta: float) -> void:
 	if player_detect.is_colliding():
 		hit.emit("SQUISH")
@@ -28,3 +26,8 @@ func _physics_process(delta: float) -> void:
 	velocity.x = direction * SPEED
 
 	move_and_slide()
+
+func die():
+	# prior death logic
+	
+	queue_free()

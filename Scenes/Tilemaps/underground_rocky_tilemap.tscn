@@ -170,4 +170,5 @@ terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_v5dn6")
 
 [node name="TileMapLayer" type="TileMapLayer" unique_id=1609716670]
+texture_filter = 1
 tile_set = SubResource("TileSet_p8bsu")
