@@ -14,3 +14,4 @@ func _process(delta: float) -> void:
 
 func _on_button_pressed() -> void: # on start button pressed
 	generate.emit()
+	hide()
