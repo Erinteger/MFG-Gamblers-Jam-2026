@@ -17,6 +17,7 @@ offset_left = 1030.0
 offset_top = 620.0
 offset_right = 1236.0
 offset_bottom = 687.0
+focus_mode = 0
 text = "Start"
 
 [connection signal="pressed" from="Start button" to="." method="_on_button_pressed"]
