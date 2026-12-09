@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-@export var SPEED: int = 70
+@export var SPEED: int = 100
 @export var JUMP_VELOCITY = -400.0
 
 var direction = 1
@@ -10,6 +10,8 @@ var direction = 1
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 signal hit(type)
+
+
 
 func _physics_process(delta: float) -> void:
 	if player_detect.is_colliding():
