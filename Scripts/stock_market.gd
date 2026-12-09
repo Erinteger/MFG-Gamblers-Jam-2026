@@ -70,3 +70,8 @@ func _ready() -> void:
 	plot.custom_minimum_size = Vector2(600, 400)
 	plot.title = "Stocks"
 	plot.plot_xy(dataset, config, bindings)
+
+func randomise(currentStock):
+	var newStock = currentStock
+	
+	

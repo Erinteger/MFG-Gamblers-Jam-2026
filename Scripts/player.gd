@@ -167,25 +167,9 @@ func damage() -> void:
 func heal() -> void:
 	health += 1
 
-# old dash logic I need to recreate
-
-#func dash(direction) -> void:
-	#current_state = States.DASHING
-	#velocity.x += 0.0005 * direction
-	#velocity.y = 0
-	#print("Dash")
-	#dash_time.start()
-	#await dash_time.timeout
-	#if is_on_floor():
-		#current_state = States.GROUNDED
-	#else:
-		#current_state = States.FALLING
-
-
 func _on_hit_enemy(type: Variant) -> void:
 	if type == "SQUISH":
 		score+=3
-
-
+		
 func _on_main_menu_generate() -> void:
 	generate = true
