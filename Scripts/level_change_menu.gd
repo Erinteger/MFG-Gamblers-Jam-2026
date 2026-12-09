@@ -7,30 +7,29 @@ extends Control
 
 signal diffcultyset
 
-var Cranklevel: int
+var Cranklevel: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	crank_level_and_current_level.append_text("Cranked to:" + str(Cranklevel)) # sets text of text label
 
 func _physics_process(delta: float) -> void:
-	Cranklevel = clampi(Cranklevel, 1,10)
+	Cranklevel = clampi(Cranklevel, 0,10)
+	crank_level_and_current_level.clear()
+	crank_level_and_current_level.append_text("Cranked to:" + str(Cranklevel)) # sets text of text label
+
 #-------------------------
 #button handling
 #-------------------------
 
 func _on_crankbuttondown_pressed() -> void: 
 	Cranklevel -= 1
-	crank_level_and_current_level.clear()
-	crank_level_and_current_level.append_text("Cranked to:" + str(Cranklevel)) # sets text of text label
 
 func _on_accept_pressed() -> void:
 	diffcultyset.emit(Cranklevel)
 
 func _on_crankbuttonup_pressed() -> void:
 	Cranklevel += 1
-	crank_level_and_current_level.clear()
-	crank_level_and_current_level.append_text("Cranked to:" + str(Cranklevel)) # sets text of text label
 
 #-------------------------
 #player enters elevator
