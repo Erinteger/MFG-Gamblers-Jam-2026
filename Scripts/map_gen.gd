@@ -25,14 +25,10 @@ var room_scenes = [TEMPROOM_1]
 
 
 func _ready() -> void:
-	randomize() # randomises seed
-	amount_of_rooms = randi_range(1, 100) # gets random num between 1 and 100
-	generate_floor(amount_of_rooms) # generates the rooms with that random num
-
-
-func on_floor_change(new_difficulty): # sets new diffculty (rezerved)
-	difficulty = new_difficulty
-
+	pass
+	#randomize() # randomises seed
+	#amount_of_rooms = randi_range(1, 11) # gets random num between 1 and 11
+	#generate_floor(amount_of_rooms) # generates the rooms with that random num
 
 func generate_room(custom_room, room_chosen, position_x): # custom room is T or F, room chosen is defined by ran if custom room is F.
 	if custom_room == true: # checks if custom room is T and then gens the custom room first
@@ -56,8 +52,8 @@ func generate_room(custom_room, room_chosen, position_x): # custom room is T or 
 
 func generate_floor(amount_of_rooms):
 	#debug
-	amount_of_rooms = 5
-	print(amount_of_rooms)
+	#amount_of_rooms = 5
+	#print(amount_of_rooms)
 	#---------
 	for i in range(amount_of_rooms): # i = room generating e.g i = 1 means it will generate room 1
 		var room_position = i * room_width * tile_size # var to place it
@@ -75,3 +71,15 @@ func generate_floor(amount_of_rooms):
 
 func _on_temproom_1_hit(type: Variant) -> void:
 	hit.emit(type)
+
+
+func _on_level_change_menu_diffcultyset(new_difficulty) -> void:
+	randomize() # randomises seed
+	amount_of_rooms = randi_range(1, 11) # gets random num between 1 and 11
+	generate_floor(amount_of_rooms) # generates the rooms with that random num
+
+
+func _on_main_menu_generate() -> void:
+	randomize() # randomises seed
+	amount_of_rooms = randi_range(1, 11) # gets random num between 1 and 11
+	generate_floor(amount_of_rooms) # generates the rooms with that random num

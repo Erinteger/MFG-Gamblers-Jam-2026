@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://vounoyolhg4v"]
 
 [ext_resource type="Script" uid="uid://boe1slcrsth8v" path="res://Scripts/level_change_menu.gd" id="1_75ori"]
-[ext_resource type="PackedScene" uid="uid://cd5uruid75vid" path="res://Scenes/stock_market.tscn" id="2_gg65w"]
 
 [node name="level change menu" type="Control" unique_id=1947175970]
 layout_mode = 3
@@ -19,41 +18,34 @@ offset_bottom = 40.0
 
 [node name="accept" type="Button" parent="Crank" unique_id=1225304308]
 layout_mode = 0
-offset_left = 923.0
-offset_top = 588.0
-offset_right = 1125.0
-offset_bottom = 619.0
+offset_left = 123.0
+offset_top = 1300.0
+offset_right = 325.0
+offset_bottom = 1331.0
 text = "ACCEPT YOUR CRANKING"
 
 [node name="Crankbuttondown" type="Button" parent="Crank" unique_id=1809481612]
 layout_mode = 0
-offset_left = 934.0
-offset_top = 520.0
-offset_right = 1115.0
-offset_bottom = 576.0
+offset_left = 134.0
+offset_top = 1232.0
+offset_right = 315.0
+offset_bottom = 1288.0
 text = "CRANK DOWN"
 
 [node name="Crankbuttonup" type="Button" parent="Crank" unique_id=1151985092]
 layout_mode = 0
-offset_left = 930.0
-offset_top = 443.0
-offset_right = 1112.0
-offset_bottom = 501.0
+offset_left = 130.0
+offset_top = 1155.0
+offset_right = 312.0
+offset_bottom = 1213.0
 text = "CRANK UP"
 
 [node name="Crank level and current level" type="RichTextLabel" parent="Crank" unique_id=311491654]
 layout_mode = 0
-offset_left = 925.0
-offset_top = 384.0
-offset_right = 1115.0
-offset_bottom = 424.0
-
-[node name="Stock Market" parent="." unique_id=371831517 instance=ExtResource("2_gg65w")]
-layout_mode = 0
-offset_left = 69.0
-offset_top = 53.0
-offset_right = 446.0
-offset_bottom = 295.0
+offset_left = 125.0
+offset_top = 1096.0
+offset_right = 315.0
+offset_bottom = 1136.0
 
 [connection signal="pressed" from="Crank/accept" to="." method="_on_accept_pressed"]
 [connection signal="pressed" from="Crank/Crankbuttondown" to="." method="_on_crankbuttondown_pressed"]

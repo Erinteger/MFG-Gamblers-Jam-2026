@@ -24,4 +24,5 @@ position = Vector2(0, 2230)
 visible = false
 position = Vector2(0, 2230)
 
+[connection signal="diffcultyset" from="level change menu" to="." method="_on_level_change_menu_diffcultyset"]
 [connection signal="hit" from="Temproom1" to="." method="_on_temproom_1_hit"]
