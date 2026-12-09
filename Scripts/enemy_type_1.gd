@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 		direction = 1
 		print(velocity.x)
 	velocity = get_gravity()
-		
+
 	velocity.x = direction * SPEED
 
 	move_and_slide()
