@@ -146,6 +146,9 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p8bsu"]
+size = Vector2(40, 38)
+
 [node name="Player" type="CharacterBody2D" unique_id=2121535171 groups=["player"]]
 script = ExtResource("1_cvnsp")
 metadata/_edit_group_ = true
@@ -160,7 +163,7 @@ z_index = 5
 texture_filter = 1
 position = Vector2(1, 1)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
-animation = &"Jump"
+animation = &"Idle"
 autoplay = "Idle"
 offset = Vector2(0, -32)
 
@@ -175,6 +178,13 @@ one_shot = true
 [node name="Dash_cooldown" type="Timer" parent="." unique_id=1812263861]
 one_shot = true
 autostart = true
+
+[node name="attack_hitbox" type="Area2D" parent="." unique_id=1247004604]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attack_hitbox" unique_id=591187233]
+position = Vector2(43, 0)
+shape = SubResource("RectangleShape2D_p8bsu")
 
 [connection signal="timeout" from="Cyote_time" to="." method="_on_cyote_time_timeout"]
 [connection signal="timeout" from="Dash_time" to="." method="_on_dash_time_timeout"]
