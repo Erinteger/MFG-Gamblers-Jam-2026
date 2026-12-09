@@ -1,6 +1,8 @@
 extends CenterContainer
 
 var stockValue = 50.0
+var modifierUbound = 0.0
+var modifierLbound = 0.0
 
 func _ready() -> void:
 	var stock := PackedFloat64Array([
@@ -70,3 +72,8 @@ func _ready() -> void:
 	plot.custom_minimum_size = Vector2(600, 400)
 	plot.title = "Stocks"
 	plot.plot_xy(dataset, config, bindings)
+
+func randomise(currentStock):
+	var newStock = currentStock
+	
+	

@@ -1,78 +1,95 @@
 extends Node2D
 
-
 signal hit(type)
+
 # Preloads all room scenes
-
-const ELEVATOR_LEFT = preload("uid://bxkl8skfgv5qh")
-const ELEVATOR_RIGHT = preload("uid://k5vjktgxfq8x")
 const TEMPROOM_1 = preload("uid://ijovjk4o1rjq")
-const TEMPROOM_2 = preload("uid://bjidy7f8cbu0t")
-const TEMPROOM_3 = preload("uid://nli5jqdaxfct")
 
-# Room sizes in tILES
-@export var room_width = 20
-@export var room_height = 16
+const ELEVATOR_LEFT = preload("uid://nljjt62ikj8o")
+const ELEVATOR_RIGHT = preload("uid://k5vjktgxfq8x")
 
+# Room sizes in tiles
+@export var room_width = 40
+@export var room_height = 32
 # Tile size in pixels
 @export var tile_size = 64
 
 # Difficulty and amount of rooms
 var difficulty: int # rezerved
 var amount_of_rooms: int
+var generated_rooms: Array[Node2D] = []
 
-# Available rooms
-var room_scenes = [TEMPROOM_1, TEMPROOM_2, TEMPROOM_3]
+# Available rooms and diffculty (diffculty is weights for generation) (arrays are linked index 0 for room scenes and index 0 in room diffculty tell the code the room and its diffculty)
+var room_scenes = [TEMPROOM_1]
+var room_diffculty = [0] 
 
+#------------------
+# generation
+#------------------
 
-func _ready() -> void:
-	randomize() # randomises seed
-	amount_of_rooms = randi_range(1, 100) # gets random num between 1 and 100
-	generate_floor(amount_of_rooms) # generates the rooms with that random num
+func get_random_room() -> int: # gets room by weigts
+	var weights = []
+	var total_weight = 0.0
+	for room_difficulty in room_diffculty:
+		var distance = abs(room_difficulty - difficulty)# Calculate distance from selected difficulty
+		var weight = 1.0 / (distance + 1.0)# Closer difficulties receive higher weights
+		weights.append(weight)
+		total_weight += weight
+	var random_weight = randf() * total_weight# Generate a random number within total weight
+	for i in range(weights.size()):# Select a room based on its weight
+		random_weight -= weights[i]
+		if random_weight <= 0:
+			return i
+	return 0
 
-
-func on_floor_change(new_difficulty): # sets new diffculty (rezerved)
-	difficulty = new_difficulty
-
-
-func generate_room(custom_room, room_chosen, position_x): # custom room is T or F, room chosen is defined by ran if custom room is F.
-	if custom_room == true: # checks if custom room is T and then gens the custom room first
-		if room_chosen == "left": # gens the left elevator
-			var room = ELEVATOR_LEFT.instantiate() # inisiatises the preloaded room scene chosen
-			add_child(room) # creates it as a child of mapgen
-			room.position = Vector2(position_x, 0) # moves it to pos
-			return room # returns this is reserved for enemy gen
-
-		elif room_chosen == "right": # gens the right elevator
-			var room = ELEVATOR_RIGHT.instantiate() # inisiatises the preloaded room scene chosen
-			add_child(room) # creates it as a child of mapgen
-			room.position = Vector2(position_x, 0) # moves it to pos
-			return room # returns this is reserved for enemy gen
-	else: # else it will generate a normal room
-		var room = room_scenes[room_chosen].instantiate() # inisiatises the preloaded room scene chosen
-		add_child(room) # creates it as a child of mapgen
-		room.position = Vector2(position_x, 0) # moves it to pos
-		return room # returns this is reserved for enemy gen
-
+func generate_room(custom_room, room_chosen, position_x):
+	var room
+	if custom_room == true:
+		if room_chosen == "left":
+			room = ELEVATOR_LEFT.instantiate()
+		elif room_chosen == "right":
+			room = ELEVATOR_RIGHT.instantiate()
+	else:
+		room = room_scenes[room_chosen].instantiate()
+	add_child(room)
+	room.position = Vector2(position_x, 0)
+	generated_rooms.append(room)
+	return room
 
 func generate_floor(amount_of_rooms):
-	#debug
-	amount_of_rooms = 5
-	print(amount_of_rooms)
-	#---------
-	for i in range(amount_of_rooms): # i = room generating e.g i = 1 means it will generate room 1
-		var room_position = i * room_width * tile_size # var to place it
-		
-		if i == 0: # placeds the first elevator 
-			generate_room(true, "left", room_position)
-		
-		if i == amount_of_rooms - 1: # places the last elevator (NOTE: cam curently dose not work at the moment on this and i dont know why)
-			generate_room(true, "right", room_position)
-		
-		if i != 0 and i != amount_of_rooms - 1: # gens the normal rooms
-			generate_room(false ,randi_range(0, room_scenes.size() - 1),room_position) # gens room with vars to place it
-			
+	clear_rooms()
+	generate_room(true, "left", 0)# Always generate the left elevator
+	for i in range(1, amount_of_rooms + 1):# Generate normal rooms between the elevators
+		var room_position = i * room_width * tile_size
+		var chosen_room = get_random_room()
+		generate_room(false, chosen_room, room_position)
+	var right_position = (amount_of_rooms + 1) * room_width * tile_size# Always generate the right elevator
+	generate_room(true, "right", right_position)
 
+#------------------
+# difculty and calling gen
+#------------------
+
+func _on_level_change_menu_diffcultyset(new_difficulty) -> void:
+	difficulty = new_difficulty
+	randomize() # randomises seed
+	amount_of_rooms = randi_range(1, 11) # gets random num between 1 and 11
+	generate_floor(amount_of_rooms) # generates the rooms with that random num
+
+func _on_main_menu_generate() -> void:
+	difficulty = 0
+	randomize() # randomises seed
+	amount_of_rooms = randi_range(1, 11) # gets random num between 1 and 11
+	generate_floor(amount_of_rooms) # generates the rooms with that random num
+
+#------------------
+# other
+#------------------
 
 func _on_temproom_1_hit(type: Variant) -> void:
 	hit.emit(type)
+
+func clear_rooms():
+	for room in generated_rooms:
+		room.queue_free()
+	generated_rooms.clear()
