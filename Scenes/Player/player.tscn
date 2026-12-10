@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cn1l86wrx86dt" path="res://Assets/Sprites/mole_reference_tall.png" id="3_htcer"]
 [ext_resource type="Texture2D" uid="uid://cv1vqki1hyq62" path="res://Assets/Sprites/mole_run_no_smile_tall.png" id="4_dd0ac"]
 [ext_resource type="Texture2D" uid="uid://dah7xvlvlwhyk" path="res://Assets/Sprites/starry.png" id="6_dd0ac"]
+[ext_resource type="AudioStream" uid="uid://cp46ro6en4uki" path="res://Assets/Sounds/dash.mp3" id="7_0u5uq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8gbba"]
 size = Vector2(12, 25.5)
@@ -217,6 +218,9 @@ texture = ExtResource("6_dd0ac")
 lifetime = 0.3
 one_shot = true
 process_material = SubResource("ParticleProcessMaterial_2ygrm")
+
+[node name="Dash_sound" type="AudioStreamPlayer2D" parent="." unique_id=1583167255]
+stream = ExtResource("7_0u5uq")
 
 [connection signal="body_entered" from="attack_hitbox" to="." method="_on_attack_hitbox_body_entered"]
 [connection signal="timeout" from="Cyote_time" to="." method="_on_cyote_time_timeout"]

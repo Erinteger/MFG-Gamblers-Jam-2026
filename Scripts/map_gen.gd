@@ -3,7 +3,7 @@ extends Node2D
 signal hit(type)
 
 # Preloads all room scenes
-const TEMPROOM_1 = preload("uid://ijovjk4o1rjq")
+const HIGHENTR_1 = preload("uid://i47noyyhj1sk")
 
 const ELEVATOR_LEFT = preload("uid://nljjt62ikj8o")
 const ELEVATOR_RIGHT = preload("uid://k5vjktgxfq8x")
@@ -22,7 +22,7 @@ var amount_of_rooms: int
 var generated_rooms: Array[Node2D] = []
 
 # Available rooms and diffculty (diffculty is weights for generation) (arrays are linked index 0 for room scenes and index 0 in room diffculty tell the code the room and its diffculty)
-var room_scenes = [TEMPROOM_1]
+var room_scenes = [HIGHENTR_1]
 var room_diffculty = [0] 
 
 #------------------

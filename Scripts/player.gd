@@ -7,7 +7,8 @@ var standard_speed = SPEED
 @export var grav_mod = 75
 @export var base_resistance = 0.5
 @export var air_resistance = 100
-@export var dash_speed = 1500
+@export var dash_speed_v = 1500
+@export var dash_speed_h = 3000
 var speed_modifier = 0 # manages momentum for dashing - currently unused
 
 var current_resistance = base_resistance
@@ -34,6 +35,10 @@ var score = 0
 @onready var dash_time: Timer = $Dash_time
 @onready var dash_cooldown: Timer = $Dash_cooldown
 @onready var dashparticles: GPUParticles2D = $Dashparticles
+
+# sound initialisation
+
+@onready var dash_sound = $Dash_sound
 
 # attack variables
 
@@ -110,15 +115,15 @@ func _physics_process(delta: float) -> void:
 		match current_state:
 			States.FALLING:
 				gravity(delta)
-				velocity.x = clamp(velocity.x, -750,750)
+				#velocity.x = clamp(velocity.x, -750,750)
 				anisprite.play("Fall")
 			States.COYOTE:
 				gravity(delta) # coyote time is functionally the same as falling
-				velocity.x = clamp(velocity.x, -750,750)
+				#velocity.x = clamp(velocity.x, -750,750)
 				anisprite.play("Fall")
 			States.JUMPING:
 				gravity(delta)
-				velocity.x = clamp(velocity.x, -750,750)
+				#velocity.x = clamp(velocity.x, -750,750)
 				if velocity.x != 0:
 					current_resistance = air_resistance
 			States.DASHING:
@@ -129,7 +134,7 @@ func _physics_process(delta: float) -> void:
 			States.GROUNDED:
 				cyote_timer.stop() # ends coyote timer early if becoming grounded before it ends
 				canCoyote = true
-				velocity.x = clamp(velocity.x, -600, 600)
+				#velocity.x = clamp(velocity.x, -600, 600)
 				current_resistance = base_resistance
 				if velocity.x != 0:
 					anisprite.play("Run")
@@ -159,11 +164,13 @@ func dash() -> void:
 		dash_cooldown.start()
 		dashparticle()
 		current_state = States.DASHING
+		dash_sound.play()
 		
 		var direction = Input.get_vector("left", "right", "up", "down")
 		if velocity.x == 0 and not Input.is_action_pressed("up") and not Input.is_action_pressed("down"):
 			direction.x = -1 if anisprite.flip_h else 1 
-		velocity = direction.normalized() * dash_speed
+		# next line is massive, manages different dash velocities for x and y, sorry
+		velocity = direction.normalized() * (dash_speed_h if (Input.is_action_pressed("left") or Input.is_action_pressed("right")) and not (Input.is_action_pressed("up") or Input.is_action_pressed("down")) else dash_speed_v)
 		dash_time.start()
 	
 func dashparticle():
@@ -184,7 +191,7 @@ func attack() -> void:
 	await attack_timer.timeout
 	check_state()
 	attack_box.disabled = true
-	await get_tree().create_timer(1).timeout # attack cooldown
+	await get_tree().create_timer(0.25).timeout # attack cooldown
 	can_attack = true
 
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
