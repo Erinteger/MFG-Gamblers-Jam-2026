@@ -28,10 +28,12 @@ enum States  { GROUNDED, DEAD, JUMPING, FALLING, COYOTE, DASHING, ATTACK }
 var current_state = States.FALLING
 var health = 3
 var score = 0
+
 #animation handling
 @onready var anisprite = $AnimatedSprite2D
 @onready var dash_time: Timer = $Dash_time
 @onready var dash_cooldown: Timer = $Dash_cooldown
+@onready var dashparticles: GPUParticles2D = $Dashparticles
 
 # attack variables
 
@@ -40,16 +42,12 @@ var score = 0
 @onready var attack_box_offset = attack_box.position.x # allows for moving the attack box to oposite side
 var can_attack = true
 
-func _on_dash_time_timeout() -> void:
-	if is_on_floor():
-		current_state = States.GROUNDED
-	else:
-		current_state = States.FALLING
-	
-func _on_dash_cooldown_timeout() -> void:
-	can_dash = true
-	
+#----------------------
+# state + movement
+#----------------------
 
+func _ready() -> void:
+	dashparticles.hide()
 
 func check_state() -> void: # Updates state depending on whether mole is grounded or can access coyote time
 	if current_state != States.DASHING:
@@ -61,8 +59,7 @@ func check_state() -> void: # Updates state depending on whether mole is grounde
 			canCoyote = false
 		elif current_state == States.JUMPING and velocity.y >= 0:
 			current_state = States.FALLING
-		
-			
+
 func movement() -> void: # movement logic
 	var direction = Input.get_axis("left", "right")
 
@@ -76,45 +73,9 @@ func jump() -> void: # jump logic
 		current_state = States.JUMPING
 		velocity.y = 0 # cancels out gravity for coyote time
 		velocity += Vector2(0,-JUMP_VELOCITY)
-		
-		
-func dash() -> void:
-	if can_dash:
-		can_dash = false
-		dash_cooldown.start()
-		current_state = States.DASHING
-		
-		var direction = Input.get_vector("left", "right", "up", "down")
-		if velocity.x == 0 and not Input.is_action_pressed("up") and not Input.is_action_pressed("down"):
-			direction.x = -1 if anisprite.flip_h else 1 
-		velocity = direction.normalized() * dash_speed
-		dash_time.start()
-		
-		#var U_Ddirection = Input.is_action_pressed("up")
-		#if U_Ddirection:
-			#velocity.y = 0
-			#velocity.y -= 1000
-		#dash_time.start()
-		#SPEED = 20000
 
 func gravity(delta) -> void:
 	velocity += get_gravity() * delta
-
-func attack() -> void:
-	current_state = States.ATTACK
-	can_attack = false
-	anisprite.play("Attack")
-	attack_box.disabled = false
-	attack_timer.start()
-	await attack_timer.timeout
-	check_state()
-	attack_box.disabled = true
-	await get_tree().create_timer(1).timeout # attack cooldown
-	can_attack = true
-
-func _on_attack_hitbox_body_entered(body: Node2D) -> void:
-	if body.is_in_group("enemy"):
-		body.die()
 
 func _on_cyote_time_timeout() -> void: # called when coyote time ends
 	if current_state == States.COYOTE: # stops coyote time once timer runs out
@@ -177,7 +138,59 @@ func _physics_process(delta: float) -> void:
 
 		move_and_slide()
 
-# Health and death logic
+#----------------------
+# dash
+#----------------------
+
+func _on_dash_time_timeout() -> void:
+	if is_on_floor():
+		current_state = States.GROUNDED
+	else:
+		current_state = States.FALLING
+	
+func _on_dash_cooldown_timeout() -> void:
+	can_dash = true
+	dashparticles.emitting = false
+	dashparticles.hide()
+	
+func dash() -> void:
+	if can_dash:
+		can_dash = false
+		dash_cooldown.start()
+		dashparticle()
+		current_state = States.DASHING
+		
+		var direction = Input.get_vector("left", "right", "up", "down")
+		if velocity.x == 0 and not Input.is_action_pressed("up") and not Input.is_action_pressed("down"):
+			direction.x = -1 if anisprite.flip_h else 1 
+		velocity = direction.normalized() * dash_speed
+		dash_time.start()
+	
+func dashparticle():
+	dashparticles.show()
+	dashparticles.restart()
+	dashparticles.emitting = true
+
+#----------------------
+# death and attack
+#----------------------
+
+func attack() -> void:
+	current_state = States.ATTACK
+	can_attack = false
+	anisprite.play("Attack")
+	attack_box.disabled = false
+	attack_timer.start()
+	await attack_timer.timeout
+	check_state()
+	attack_box.disabled = true
+	await get_tree().create_timer(1).timeout # attack cooldown
+	can_attack = true
+
+func _on_attack_hitbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemy"):
+		body.die()
+
 
 func damage() -> void:
 	if health > 0:
@@ -193,6 +206,10 @@ func heal() -> void:
 func _on_hit_enemy(type: Variant) -> void:
 	if type == "SQUISH":
 		score+=3
-		
+
+#----------------------
+#signals
+#----------------------
+
 func _on_main_menu_generate() -> void:
 	generate = true
