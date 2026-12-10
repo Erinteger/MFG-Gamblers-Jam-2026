@@ -95,5 +95,6 @@ func _on_temproom_1_hit(type: Variant) -> void:
 
 func clear_rooms():
 	for room in generated_rooms:
-		room.queue_free()
+		print("clear:",room)
+		room.free()
 	generated_rooms.clear()

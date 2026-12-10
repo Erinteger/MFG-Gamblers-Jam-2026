@@ -15,6 +15,7 @@ script = ExtResource("1_75ori")
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+focus_mode = 1
 
 [node name="accept" type="Button" parent="Crank" unique_id=1225304308]
 layout_mode = 0

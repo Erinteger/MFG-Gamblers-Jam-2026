@@ -27,6 +27,9 @@ func _on_crankbuttondown_pressed() -> void:
 
 func _on_accept_pressed() -> void:
 	diffcultyset.emit(Cranklevel)
+	accept.release_focus()
+	crankbuttondown.release_focus()
+	crankbuttonup.release_focus()
 
 func _on_crankbuttonup_pressed() -> void:
 	Cranklevel += 1
