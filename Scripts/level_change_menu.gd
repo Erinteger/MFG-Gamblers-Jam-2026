@@ -13,7 +13,7 @@ var Cranklevel: int = 0
 func _ready() -> void:
 	crank_level_and_current_level.append_text("Cranked to:" + str(Cranklevel)) # sets text of text label
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	Cranklevel = clampi(Cranklevel, 0, 11)
 	crank_level_and_current_level.clear()
 	crank_level_and_current_level.append_text("Cranked to:" + str(Cranklevel)) # sets text of text label

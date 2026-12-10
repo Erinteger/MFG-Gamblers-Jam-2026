@@ -1,4 +1,5 @@
 extends Control
+@onready var start_button: Button = $"Start button"
 
 signal generate
 
@@ -8,10 +9,11 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 
 func _on_button_pressed() -> void: # on start button pressed
 	generate.emit()
+	start_button.release_focus()
 	hide()

@@ -11,7 +11,7 @@ var direction = 1
 
 signal hit(type)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if player_detect.is_colliding():
 		hit.emit("SQUISH")
 	if is_on_wall():
