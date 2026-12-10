@@ -16,6 +16,8 @@ const ELEVATOR_RIGHT = preload("uid://k5vjktgxfq8x")
 
 # Difficulty and amount of rooms
 var difficulty: int # rezerved
+var weights = []
+var total_weight = 0.0
 var amount_of_rooms: int
 var generated_rooms: Array[Node2D] = []
 
@@ -28,8 +30,6 @@ var room_diffculty = [0]
 #------------------
 
 func get_random_room() -> int: # gets room by weigts
-	var weights = []
-	var total_weight = 0.0
 	for room_difficulty in room_diffculty:
 		var distance = abs(room_difficulty - difficulty)# Calculate distance from selected difficulty
 		var weight = 1.0 / (distance + 1.0)# Closer difficulties receive higher weights
@@ -45,11 +45,11 @@ func get_random_room() -> int: # gets room by weigts
 func generate_room(custom_room, room_chosen, position_x):
 	var room
 	if custom_room == true:
-		if room_chosen == "left":
+		if room_chosen == "left": # creates left elevator
 			room = ELEVATOR_LEFT.instantiate()
-		elif room_chosen == "right":
+		elif room_chosen == "right": # creates right elevator
 			room = ELEVATOR_RIGHT.instantiate()
-	else:
+	else: # does every other room
 		room = room_scenes[room_chosen].instantiate()
 	add_child(room)
 	room.position = Vector2(position_x, 0)
@@ -58,11 +58,11 @@ func generate_room(custom_room, room_chosen, position_x):
 
 func generate_floor(amount_of_rooms):
 	clear_rooms()
-	var previous_room = generate_room(true, "left", 0)
-	for i in range(1, amount_of_rooms + 1):
-		var chosen_room = get_random_room()
-		var room = room_scenes[chosen_room].instantiate()
-		add_child(room)
+	var previous_room = generate_room(true, "left", 0) # creates the left elevator for first room gen
+	for i in range(1, amount_of_rooms + 1): 
+		var chosen_room = get_random_room() # gets the chosen room
+		var room = room_scenes[chosen_room].instantiate() #creates the room
+		add_child(room) # adds it as child of map gen
 		# line up doors
 		var previous_door = previous_room.get_node("DoorRight")
 		var next_door = room.get_node("DoorLeft")
@@ -98,10 +98,9 @@ func _on_main_menu_generate() -> void:
 #------------------
 
 func _on_temproom_1_hit(type: Variant) -> void:
-	hit.emit(type)
+	hit.emit(type) # passes singal
 
 func clear_rooms():
-	for room in generated_rooms:
-		print("clear:",room)
-		room.free()
-	generated_rooms.clear()
+	for room in generated_rooms: # gets every room in the generated room array that is full of node 2Ds
+		room.free() # frees them (deletes) from the scene tree
+	generated_rooms.clear() # empties generateed rooms
