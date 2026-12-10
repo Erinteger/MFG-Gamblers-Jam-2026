@@ -2,16 +2,36 @@
 
 [ext_resource type="Script" uid="uid://domm8b16d6aa2" path="res://Scripts/map_gen.gd" id="1_yvtpi"]
 [ext_resource type="PackedScene" uid="uid://vounoyolhg4v" path="res://Scenes/menus/level_change_menu.tscn" id="2_l6a1f"]
+[ext_resource type="PackedScene" uid="uid://bjidy7f8cbu0t" path="res://Scenes/Rooms/temproom_2.tscn" id="3_71yum"]
 [ext_resource type="PackedScene" uid="uid://ijovjk4o1rjq" path="res://Scenes/Rooms/temproom_1.tscn" id="3_jbk22"]
+[ext_resource type="PackedScene" uid="uid://nli5jqdaxfct" path="res://Scenes/Rooms/temproom_3.tscn" id="4_3qcu6"]
 [ext_resource type="PackedScene" uid="uid://nljjt62ikj8o" path="res://Scenes/Rooms/elevator_left.tscn" id="4_l6a1f"]
+[ext_resource type="PackedScene" uid="uid://dpiafobxpffbu" path="res://Scenes/Rooms/temproom_4.tscn" id="5_k7q4a"]
 [ext_resource type="PackedScene" uid="uid://k5vjktgxfq8x" path="res://Scenes/Rooms/elevator_right.tscn" id="5_qpx88"]
+[ext_resource type="PackedScene" uid="uid://b5qxw1b3sltkp" path="res://Scenes/Rooms/temproom_5.tscn" id="6_ipd2e"]
 
 [node name="Map gen" type="Node2D" unique_id=199749677]
 script = ExtResource("1_yvtpi")
 
 [node name="level change menu" parent="." unique_id=1947175970 instance=ExtResource("2_l6a1f")]
 
-[node name="Temproom1" parent="." unique_id=574451529 instance=ExtResource("3_jbk22")]
+[node name="Temproom2" parent="." unique_id=574451529 instance=ExtResource("3_71yum")]
+visible = false
+position = Vector2(0, 2200)
+
+[node name="Temproom3" parent="." unique_id=213081335 instance=ExtResource("4_3qcu6")]
+visible = false
+position = Vector2(0, 2200)
+
+[node name="Temproom4" parent="." unique_id=1726188835 instance=ExtResource("5_k7q4a")]
+visible = false
+position = Vector2(0, 2200)
+
+[node name="Temproom5" parent="." unique_id=118708794 instance=ExtResource("6_ipd2e")]
+visible = false
+position = Vector2(0, 2200)
+
+[node name="Temproom1" parent="." unique_id=514552724 instance=ExtResource("3_jbk22")]
 visible = false
 position = Vector2(0, 2241)
 
@@ -23,4 +43,9 @@ position = Vector2(0, 2230)
 visible = false
 position = Vector2(0, 2230)
 
+[connection signal="diffcultyset" from="level change menu" to="." method="_on_level_change_menu_diffcultyset"]
+[connection signal="hit" from="Temproom2" to="." method="_on_temproom_1_hit"]
+[connection signal="hit" from="Temproom3" to="." method="_on_temproom_1_hit"]
+[connection signal="hit" from="Temproom4" to="." method="_on_temproom_1_hit"]
+[connection signal="hit" from="Temproom5" to="." method="_on_temproom_1_hit"]
 [connection signal="hit" from="Temproom1" to="." method="_on_temproom_1_hit"]
