@@ -25,4 +25,7 @@ shape = SubResource("RectangleShape2D_2ygrm")
 position = Vector2(1281, 724)
 zoom = Vector2(0.5, 0.5)
 
+[node name="DoorLeft" type="Marker2D" parent="." unique_id=2046136238]
+position = Vector2(0, 1344)
+
 [connection signal="body_entered" from="player detector" to="." method="_on_player_detector_body_entered"]

@@ -4,10 +4,6 @@ signal hit(type)
 
 # Preloads all room scenes
 const TEMPROOM_1 = preload("uid://ijovjk4o1rjq")
-const TEMPROOM_2 = preload("uid://bjidy7f8cbu0t")
-const TEMPROOM_3 = preload("uid://nli5jqdaxfct")
-const TEMPROOM_4 = preload("uid://dpiafobxpffbu")
-const TEMPROOM_5 = preload("uid://b5qxw1b3sltkp")
 
 const ELEVATOR_LEFT = preload("uid://nljjt62ikj8o")
 const ELEVATOR_RIGHT = preload("uid://k5vjktgxfq8x")
@@ -24,8 +20,8 @@ var amount_of_rooms: int
 var generated_rooms: Array[Node2D] = []
 
 # Available rooms and diffculty (diffculty is weights for generation) (arrays are linked index 0 for room scenes and index 0 in room diffculty tell the code the room and its diffculty)
-var room_scenes = [TEMPROOM_1, TEMPROOM_2, TEMPROOM_3, TEMPROOM_4, TEMPROOM_5]
-var room_diffculty = [0,2,11,1,1] 
+var room_scenes = [TEMPROOM_1]
+var room_diffculty = [0] 
 
 #------------------
 # generation
@@ -62,13 +58,24 @@ func generate_room(custom_room, room_chosen, position_x):
 
 func generate_floor(amount_of_rooms):
 	clear_rooms()
-	generate_room(true, "left", 0)# Always generate the left elevator
-	for i in range(1, amount_of_rooms + 1):# Generate normal rooms between the elevators
-		var room_position = i * room_width * tile_size
+	var previous_room = generate_room(true, "left", 0)
+	for i in range(1, amount_of_rooms + 1):
 		var chosen_room = get_random_room()
-		generate_room(false, chosen_room, room_position)
-	var right_position = (amount_of_rooms + 1) * room_width * tile_size# Always generate the right elevator
-	generate_room(true, "right", right_position)
+		var room = room_scenes[chosen_room].instantiate()
+		add_child(room)
+		# line up doors
+		var previous_door = previous_room.get_node("DoorRight")
+		var next_door = room.get_node("DoorLeft")
+		room.position = previous_room.position + previous_door.position - next_door.position
+		generated_rooms.append(room)
+		previous_room = room
+	# Generate right elevator
+	var right_room = ELEVATOR_RIGHT.instantiate()
+	add_child(right_room)
+	var previous_door = previous_room.get_node("DoorRight")
+	var next_door = right_room.get_node("DoorLeft")
+	right_room.position = previous_room.position + previous_door.position - next_door.position
+	generated_rooms.append(right_room)
 
 #------------------
 # difculty and calling gen
