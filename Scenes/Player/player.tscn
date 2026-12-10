@@ -194,6 +194,7 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attack_hitbox" unique_id=591187233]
 position = Vector2(62, 0)
 shape = SubResource("RectangleShape2D_p8bsu")
+disabled = true
 
 [node name="Cyote_time" type="Timer" parent="." unique_id=479489015]
 wait_time = 0.09
