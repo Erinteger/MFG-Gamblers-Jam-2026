@@ -29,8 +29,6 @@ collision_mask = 2
 position = Vector2(1276, 725.5)
 shape = SubResource("RectangleShape2D_2ygrm")
 
-[node name="enemies" type="Node2D" parent="." unique_id=538183581]
-
 [node name="DoorLeft" type="Marker2D" parent="." unique_id=1585147352]
 position = Vector2(0, 1344)
 
