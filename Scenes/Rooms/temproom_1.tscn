@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://barbv8r4h8vac" path="res://Scripts/Cam_change_script.gd" id="1_mjws6"]
 [ext_resource type="PackedScene" uid="uid://md7hbtc7cjgo" path="res://Scenes/Tilemaps/underground_rocky_tilemap.tscn" id="2_bccey"]
 [ext_resource type="PackedScene" uid="uid://084pry0mx5io" path="res://Scenes/Enemies/enemy_type_1.tscn" id="3_bccey"]
+[ext_resource type="PackedScene" uid="uid://cb6jvdh3vx44b" path="res://Scenes/Tilemaps/hazard_tilemap.tscn" id="4_bns21"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ygrm"]
 size = Vector2(2572, 1471)
@@ -38,6 +39,21 @@ position = Vector2(691, 1307)
 SPEED = null
 JUMP_VELOCITY = null
 
+[node name="Hazards" parent="." unique_id=960021140 instance=ExtResource("4_bns21")]
+tile_map_data = PackedByteArray("AABCADoAAAAAAAAAAQAhABQAAAAAAAAAAQAgABQAAAAAAAAAAQAfABQAAAAAAAAAAQAeABQAAAAAAAAAAQAdABQAAAAAAAAAAQAcABQAAAAAAAAAAQAbABQAAAAAAAAAAQAaABQAAAAAAAAAAQAZABQAAAAAAAAAAQAYABQAAAAAAAAAAQAXABQAAAAAAAAAAQA=")
+
 [connection signal="body_entered" from="player detector" to="." method="_on_player_detector_body_entered"]
 [connection signal="hit" from="enemies/EnemyType2" to="." method="_on_enemy_type_2_hit"]
 [connection signal="hit" from="enemies/EnemyType1" to="." method="_on_enemy_type_1_hit"]
+[connection signal="body_entered" from="Hazards/@Area2D@40677" to="Hazards/@Area2D@40677" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@40678" to="Hazards/@Area2D@40678" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@40679" to="Hazards/@Area2D@40679" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@40680" to="Hazards/@Area2D@40680" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@40681" to="Hazards/@Area2D@40681" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@40682" to="Hazards/@Area2D@40682" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@40683" to="Hazards/@Area2D@40683" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@40684" to="Hazards/@Area2D@40684" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@40685" to="Hazards/@Area2D@40685" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@40686" to="Hazards/@Area2D@40686" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@40687" to="Hazards/@Area2D@40687" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@40688" to="Hazards/@Area2D@40688" method="_on_body_entered"]
