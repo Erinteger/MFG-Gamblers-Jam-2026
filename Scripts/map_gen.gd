@@ -16,8 +16,6 @@ const ELEVATOR_RIGHT = preload("uid://k5vjktgxfq8x")
 
 # Difficulty and amount of rooms
 var difficulty: int # rezerved
-var weights = []
-var total_weight = 0.0
 var amount_of_rooms: int
 var generated_rooms: Array[Node2D] = []
 
@@ -29,18 +27,22 @@ var room_diffculty = [0]
 # generation
 #------------------
 
-func get_random_room() -> int: # gets room by weigts
+func get_random_room() -> int:
+	var weights = []
+	var total_weight = 0.0
 	for room_difficulty in room_diffculty:
-		var distance = abs(room_difficulty - difficulty)# Calculate distance from selected difficulty
-		var weight = 1.0 / (distance + 1.0)# Closer difficulties receive higher weights
+		var distance = abs(room_difficulty - difficulty)
+		var weight = 1.0 / (distance + 1.0)
 		weights.append(weight)
 		total_weight += weight
-	var random_weight = randf() * total_weight# Generate a random number within total weight
-	for i in range(weights.size()):# Select a room based on its weight
+	if weights.is_empty():
+		return -1
+	var random_weight = randf() * total_weight
+	for i in range(weights.size()):
 		random_weight -= weights[i]
 		if random_weight <= 0:
 			return i
-	return 0
+	return weights.size() - 1
 
 func generate_room(custom_room, room_chosen, position_x):
 	var room
@@ -61,7 +63,7 @@ func generate_floor(amount_of_rooms):
 	var previous_room = generate_room(true, "left", 0) # creates the left elevator for first room gen
 	for i in range(1, amount_of_rooms + 1): 
 		var chosen_room = get_random_room() # gets the chosen room
-		var room = room_scenes[0].instantiate() #creates the room (0 needs to be replaced with chosen room when there are more room types)
+		var room = room_scenes[chosen_room].instantiate() #creates the room (0 needs to be replaced with chosen room when there are more room types)
 		add_child(room) # adds it as child of map gen
 		# line up doors
 		var previous_door = previous_room.get_node("DoorRight")
