@@ -7,8 +7,7 @@ var standard_speed = SPEED
 @export var grav_mod = 75
 @export var base_resistance = 0.5
 @export var air_resistance = 100
-@export var dash_speed_v = 1500
-@export var dash_speed_h = 3000
+@export var dash_speed = 1500
 var speed_modifier = 0 # manages momentum for dashing - currently unused
 
 var current_resistance = base_resistance
@@ -169,8 +168,7 @@ func dash() -> void:
 		var direction = Input.get_vector("left", "right", "up", "down")
 		if velocity.x == 0 and not Input.is_action_pressed("up") and not Input.is_action_pressed("down"):
 			direction.x = -1 if anisprite.flip_h else 1 
-		# next line is massive, manages different dash velocities for x and y, sorry
-		velocity = direction.normalized() * (dash_speed_h if (Input.is_action_pressed("left") or Input.is_action_pressed("right")) and not (Input.is_action_pressed("up") or Input.is_action_pressed("down")) else dash_speed_v)
+		velocity = direction.normalized() * dash_speed
 		dash_time.start()
 	
 func dashparticle():

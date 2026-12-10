@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cb6jvdh3vx44b"]
 
 [ext_resource type="PackedScene" uid="uid://d05ws8wcrfrrc" path="res://Scenes/Enemies/spike.tscn" id="1_vg8ru"]
+[ext_resource type="PackedScene" uid="uid://084pry0mx5io" path="res://Scenes/Enemies/enemy_type_1.tscn" id="2_041g5"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_041g5"]
 scenes/1/scene = ExtResource("1_vg8ru")
+scenes/3/scene = ExtResource("2_041g5")
 
 [sub_resource type="TileSet" id="TileSet_g4v7s"]
 tile_size = Vector2i(64, 64)
