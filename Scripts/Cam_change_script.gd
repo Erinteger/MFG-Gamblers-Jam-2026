@@ -18,3 +18,7 @@ func _on_player_detector_body_entered(body: Node2D) -> void:
 
 func _on_enemy_type_1_hit(type: Variant) -> void:
 	hit.emit(type)
+
+
+func _on_enemy_type_2_hit(type: Variant) -> void:
+	hit.emit(type)
