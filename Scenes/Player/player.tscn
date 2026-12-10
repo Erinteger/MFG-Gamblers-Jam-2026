@@ -205,8 +205,9 @@ wait_time = 0.1
 one_shot = true
 
 [node name="Dash_cooldown" type="Timer" parent="." unique_id=1812263861]
+process_callback = 0
+wait_time = 0.1
 one_shot = true
-autostart = true
 
 [node name="Attack_timer" type="Timer" parent="." unique_id=1127550092]
 wait_time = 0.1

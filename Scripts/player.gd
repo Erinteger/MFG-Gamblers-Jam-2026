@@ -133,6 +133,8 @@ func _physics_process(delta: float) -> void:
 			States.GROUNDED:
 				cyote_timer.stop() # ends coyote timer early if becoming grounded before it ends
 				canCoyote = true
+				if not can_dash and dash_cooldown.time_left == 0:
+					dash_cooldown.start()
 				#velocity.x = clamp(velocity.x, -600, 600)
 				current_resistance = base_resistance
 				if velocity.x != 0:
@@ -160,7 +162,6 @@ func _on_dash_cooldown_timeout() -> void:
 func dash() -> void:
 	if can_dash:
 		can_dash = false
-		dash_cooldown.start()
 		dashparticle()
 		current_state = States.DASHING
 		dash_sound.play()
@@ -170,6 +171,9 @@ func dash() -> void:
 			direction.x = -1 if anisprite.flip_h else 1 
 		velocity = direction.normalized() * dash_speed
 		dash_time.start()
+		
+func dash_reset() -> void:
+	dash_cooldown.start()
 	
 func dashparticle():
 	dashparticles.show()
