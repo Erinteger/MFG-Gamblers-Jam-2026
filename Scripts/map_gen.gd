@@ -2,8 +2,16 @@ extends Node2D
 
 signal hit(type)
 
-# Preloads all room scenes
+# Preloads all rooms
+
+# High entrance rooms
 const HIGHENTR_1 = preload("uid://i47noyyhj1sk")
+
+#low entrance rooms
+const LOWENTR_1 = preload("uid://4k77r4q41iai")
+
+# maze rooms
+const MAZE_1 = preload("uid://bmwi4lg2fsd0e")
 
 const ELEVATOR_LEFT = preload("uid://nljjt62ikj8o")
 const ELEVATOR_RIGHT = preload("uid://k5vjktgxfq8x")
@@ -20,8 +28,8 @@ var amount_of_rooms: int
 var generated_rooms: Array[Node2D] = []
 
 # Available rooms and diffculty (diffculty is weights for generation) (arrays are linked index 0 for room scenes and index 0 in room diffculty tell the code the room and its diffculty)
-var room_scenes = [HIGHENTR_1]
-var room_diffculty = [0] 
+var room_scenes = [HIGHENTR_1, LOWENTR_1, MAZE_1]
+var room_diffculty = [0, 0, 0] 
 
 #------------------
 # generation
@@ -63,7 +71,11 @@ func generate_floor(amount_of_rooms):
 	var previous_room = generate_room(true, "left", 0) # creates the left elevator for first room gen
 	for i in range(1, amount_of_rooms + 1): 
 		var chosen_room = get_random_room() # gets the chosen room
+<<<<<<< HEAD
 		var room = room_scenes[chosen_room].instantiate() #creates the room (0 needs to be replaced with chosen room when there are more room types)
+=======
+		var room = room_scenes[2].instantiate() #creates the room
+>>>>>>> fdc7b2d9c062a1c33e6b1d292caf7a51e0be01eb
 		add_child(room) # adds it as child of map gen
 		# line up doors
 		var previous_door = previous_room.get_node("DoorRight")
