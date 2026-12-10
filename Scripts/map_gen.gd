@@ -71,11 +71,7 @@ func generate_floor(amount_of_rooms):
 	var previous_room = generate_room(true, "left", 0) # creates the left elevator for first room gen
 	for i in range(1, amount_of_rooms + 1): 
 		var chosen_room = get_random_room() # gets the chosen room
-<<<<<<< HEAD
-		var room = room_scenes[chosen_room].instantiate() #creates the room (0 needs to be replaced with chosen room when there are more room types)
-=======
-		var room = room_scenes[2].instantiate() #creates the room
->>>>>>> fdc7b2d9c062a1c33e6b1d292caf7a51e0be01eb
+		var room = room_scenes[chosen_room].instantiate() #creates the room
 		add_child(room) # adds it as child of map gen
 		# line up doors
 		var previous_door = previous_room.get_node("DoorRight")
