@@ -8,9 +8,6 @@
 
 [node name="Map gen" type="Node2D" unique_id=199749677]
 script = ExtResource("1_yvtpi")
-room_width = null
-room_height = null
-tile_size = null
 
 [node name="level change menu" parent="." unique_id=1947175970 instance=ExtResource("2_l6a1f")]
 

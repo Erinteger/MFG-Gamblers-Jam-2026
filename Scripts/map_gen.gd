@@ -94,8 +94,11 @@ func generate_room(custom_room, room_chosen, position_x):
 func generate_floor(amount_of_rooms):
 	clear_rooms()
 	var previous_room = generate_room(true, "left", 0) # creates the left elevator for first room gen
+	var previous_room_type = -1
 	for i in range(1, amount_of_rooms + 1): 
 		var chosen_room = get_random_room() # gets the chosen room
+		while chosen_room == previous_room_type: # checks if the room type is the same as the last one and if it is trys again
+			chosen_room = get_random_room()
 		var room = room_scenes[chosen_room].instantiate() #creates the room
 		add_child(room) # adds it as child of map gen
 		# line up doors
@@ -103,7 +106,8 @@ func generate_floor(amount_of_rooms):
 		var next_door = room.get_node("DoorLeft")
 		room.position = previous_room.position + previous_door.position - next_door.position
 		generated_rooms.append(room)
-		previous_room = room
+		previous_room = room # sets the prev room NODE
+		previous_room_type = chosen_room # sets the prev room TYPE
 	# Generate right elevator
 	var right_room = ELEVATOR_RIGHT.instantiate()
 	add_child(right_room)
