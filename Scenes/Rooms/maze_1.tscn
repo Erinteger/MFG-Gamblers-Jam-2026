@@ -14,10 +14,10 @@ position = Vector2(2561, 448)
 tile_map_data = PackedByteArray("AAAWABQAAAAAAAAAAQAXABQAAAAAAAAAAQAiABQAAAAAAAAAAwAHAA0AAAAAAAAAAwAaAAcAAAAAAAAAAQAbAAcAAAAAAAAAAQAQABkAAAAAAAAAAQARABkAAAAAAAAAAQASABkAAAAAAAAAAQATABkAAAAAAAAAAQA=")
 
 [connection signal="body_entered" from="Hazards/Spike" to="Hazards/Spike" method="_on_body_entered"]
-[connection signal="body_entered" from="Hazards/@Area2D@32332" to="Hazards/@Area2D@32332" method="_on_body_entered"]
-[connection signal="body_entered" from="Hazards/@Area2D@32334" to="Hazards/@Area2D@32334" method="_on_body_entered"]
-[connection signal="body_entered" from="Hazards/@Area2D@32335" to="Hazards/@Area2D@32335" method="_on_body_entered"]
-[connection signal="body_entered" from="Hazards/@Area2D@32762" to="Hazards/@Area2D@32762" method="_on_body_entered"]
-[connection signal="body_entered" from="Hazards/@Area2D@32763" to="Hazards/@Area2D@32763" method="_on_body_entered"]
-[connection signal="body_entered" from="Hazards/@Area2D@32764" to="Hazards/@Area2D@32764" method="_on_body_entered"]
-[connection signal="body_entered" from="Hazards/@Area2D@32765" to="Hazards/@Area2D@32765" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@34795" to="Hazards/@Area2D@34795" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@34797" to="Hazards/@Area2D@34797" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@34798" to="Hazards/@Area2D@34798" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@34799" to="Hazards/@Area2D@34799" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@34800" to="Hazards/@Area2D@34800" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@34801" to="Hazards/@Area2D@34801" method="_on_body_entered"]
+[connection signal="body_entered" from="Hazards/@Area2D@34802" to="Hazards/@Area2D@34802" method="_on_body_entered"]
