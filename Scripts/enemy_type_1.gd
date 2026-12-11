@@ -7,6 +7,7 @@ extends CharacterBody2D
 var direction = 1
 
 @onready var player_detect: RayCast2D = $PlayerDetect
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 signal hit(type)
@@ -21,6 +22,8 @@ func _physics_process(_delta: float) -> void:
 		elif direction == -1:
 			direction = 1
 			animated_sprite_2d.flip_h = true
+	if player_detect.is_colliding():
+		print("Squashed")
 	velocity = get_gravity()
 
 	velocity.x = direction * SPEED
