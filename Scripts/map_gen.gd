@@ -13,11 +13,11 @@ const MIDENTR_1 = preload("uid://cvuhmwy1fa42f")
 
 #low entrance rooms
 const LOWENTR_1 = preload("uid://4k77r4q41iai")
-const MAZE_2 = preload("uid://djih4okujqiih")
 const LOWENTR_2 = preload("uid://dd2bgs6pbm6ph")
 
 # maze rooms
 const MAZE_1 = preload("uid://bmwi4lg2fsd0e")
+const MAZE_2 = preload("uid://djih4okujqiih")
 
 # Tristan
 const TRISTAN = preload("uid://dhtijjgm55cwr")
