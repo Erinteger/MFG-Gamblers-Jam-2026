@@ -129,7 +129,7 @@ func _on_level_change_menu_diffcultyset(new_difficulty) -> void:
 func _on_main_menu_generate() -> void:
 	difficulty = 0
 	randomize() # randomises seed
-	amount_of_rooms = randi_range(1, 11) # gets random num between 1 and 11
+	amount_of_rooms = randi_range(15, 20) # gets random num between 1 and 11
 	generate_floor(amount_of_rooms) # generates the rooms with that random num
 
 #------------------
