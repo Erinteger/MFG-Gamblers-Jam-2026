@@ -40,10 +40,11 @@ var score = 0
 @onready var dash_sound = $Dash_sound
 
 # attack variables
-
+@onready var death_timer: Timer = $Death_timer
 @onready var attack_timer = $Attack_timer
 @onready var attack_box = $attack_hitbox/CollisionShape2D
 @onready var attack_box_offset = attack_box.position.x # allows for moving the attack box to oposite side
+#@onready var player_respawn: Marker2D = $Player_respawn
 var can_attack = true
 
 #----------------------
@@ -52,6 +53,9 @@ var can_attack = true
 
 func _ready() -> void:
 	dashparticles.hide()
+
+
+
 
 func check_state() -> void: # Updates state depending on whether mole is grounded or can access coyote time
 	if current_state != States.DASHING:
@@ -201,14 +205,30 @@ func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 		body.die()
 
 
+#Death/ damage logic
 func damage() -> void:
-	if health > 0:
-		health -= 1 
+	print("OW")
+	if health > 0 and death_timer.time_left == 0:
+		health -= 1
 		damagetaken.emit(health)
 		#will add dammage direction eventually
 		if health == 0:
 			current_state = States.DEAD # death logic goes here
+			Engine.time_scale = 0
+			death_timer.start() #Starts the time where you slow down
+					
+func _on_damagetaken(health: Variant) -> void:
+	
+	Engine.time_scale = 0.5 # slows down time
+	death_timer.start() # Replace with function body.
+	anisprite.modulate = Color.RED # turns me guy red
 
+func _on_death_timer_timeout() -> void:
+	Engine.time_scale = 1 #sets speed back to normal
+	anisprite.modulate = Color.WHITE # resets color
+	position = Vector2(0,0)	# change this to player respawn
+	
+	
 func heal() -> void:
 	health += 1
 

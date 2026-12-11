@@ -35,4 +35,7 @@ position = Vector2(2560, 1344)
 [node name="Hazards" parent="." unique_id=960021140 instance=ExtResource("3_5v081")]
 z_index = -1
 
+[node name="Player_respawn" type="Marker2D" parent="." unique_id=1484847996]
+position = Vector2(69, 1226)
+
 [connection signal="body_entered" from="player detector" to="." method="_on_player_detector_body_entered"]

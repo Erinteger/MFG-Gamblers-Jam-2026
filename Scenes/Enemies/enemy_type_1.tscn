@@ -84,7 +84,7 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 offset = Vector2(0, -32)
 
-[node name="PlayerDetect" type="RayCast2D" parent="." unique_id=1584819701]
+[node name="PlayerDetect" type="RayCast2D" parent="." unique_id=1584819701 groups=["enemy"]]
 position = Vector2(-2, -73)
 target_position = Vector2(0, -30)
 hit_from_inside = true
