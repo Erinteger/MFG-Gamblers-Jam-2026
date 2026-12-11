@@ -5,6 +5,10 @@ extends Area2D
 func _ready() -> void:
 	pass # Replace with function body.
 
-func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"): # Damages collided node if it is in player group (in other words if its the player)
+#func _on_body_entered(body) -> void:
+
+
+func _on_body_entered(body: CharacterBody2D) -> void:
+	if body.name == "Player":# Damages collided node if it is in player group (in other words if its the player)
+		print("calling damage") 
 		body.damage()

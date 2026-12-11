@@ -14,7 +14,7 @@ signal hit(type)
 
 func _physics_process(_delta: float) -> void:
 	if player_detect.is_colliding():
-		hit.emit("SQUISH")
+		pass
 	if is_on_wall():
 		if direction == 1:
 			direction =  -1
@@ -22,8 +22,6 @@ func _physics_process(_delta: float) -> void:
 		elif direction == -1:
 			direction = 1
 			animated_sprite_2d.flip_h = true
-	if player_detect.is_colliding():
-		print("Squashed")
 	velocity = get_gravity()
 
 	velocity.x = direction * SPEED
