@@ -13,6 +13,7 @@ var direction = 1
 signal hit(type)
 
 func _physics_process(_delta: float) -> void:
+	animated_sprite_2d.play("default")
 	if player_detect.is_colliding():
 		hit.emit("SQUISH")
 	if is_on_wall():
