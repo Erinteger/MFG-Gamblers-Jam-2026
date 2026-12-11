@@ -19,6 +19,7 @@ const LOWENTR_2 = preload("uid://dd2bgs6pbm6ph")
 const MAZE_1 = preload("uid://bmwi4lg2fsd0e")
 const MAZE_2 = preload("uid://djih4okujqiih")
 const MAZE_3 = preload("uid://dw8j1dyf660tb")
+const MAZE_4 = preload("uid://w1mawu2sd2q0")
 
 # Tristan
 const TRISTAN = preload("uid://dhtijjgm55cwr")
@@ -42,7 +43,7 @@ var room_scenes = [
 HIGHENTR_1, HIGHENTR_2, # High entrance
 MIDENTR_1, # Mid entrance
 LOWENTR_1, LOWENTR_2, # Low entrance
-MAZE_1, MAZE_2, MAZE_3, # Maze
+MAZE_1, MAZE_2, MAZE_3, MAZE_4, # Maze
 TRISTAN # Tristan
 ]
 
@@ -50,7 +51,7 @@ var room_diffculty = [ # need to give a proper difficulty for each room
 0, 0, # High entrance
 0, # Mid entrance
 0, 0,# Low entrance
-0, 0, 0, # Maze
+0, 0, 0, 0,# Maze
 0 # Tristan
 ]
 
