@@ -3,12 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://bpvlch557dskq" path="res://Scenes/Rooms/map_gen.tscn" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://badrieug0db8x" path="res://Scenes/Player/player.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://cq71d2r01mjh2" path="res://Scenes/menus/main_menu.tscn" id="1_jjvhh"]
+[ext_resource type="Script" uid="uid://elkvrauhsmph" path="res://Scripts/main.gd" id="1_kry3j"]
 
 [node name="Main" type="Node2D" unique_id=1878519089]
+script = ExtResource("1_kry3j")
 
 [node name="Main menu" parent="." unique_id=1722367579 instance=ExtResource("1_jjvhh")]
 
 [node name="Map gen" parent="." unique_id=199749677 instance=ExtResource("1_8gbba")]
+room_width = 40
+room_height = 32
+tile_size = 64
 
 [node name="Player" parent="." unique_id=2121535171 instance=ExtResource("1_jjgbg")]
 position = Vector2(188, 1310)
@@ -18,3 +23,5 @@ collision_mask = 3
 [connection signal="generate" from="Main menu" to="Map gen" method="_on_main_menu_generate"]
 [connection signal="generate" from="Main menu" to="Player" method="_on_main_menu_generate"]
 [connection signal="hit" from="Map gen" to="Player" method="_on_hit_enemy"]
+[connection signal="damagetaken" from="Player" to="." method="_on_player_damagetaken"]
+[connection signal="random_ass_func" from="Player" to="." method="_on_player_random_ass_func"]

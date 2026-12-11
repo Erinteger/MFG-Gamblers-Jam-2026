@@ -23,6 +23,8 @@ var canCoyote = false
 #signal for health to come to the game menu
 signal damagetaken(health)
 
+
+signal random_ass_func(pos)
 # alive dead state + health
 enum States  { GROUNDED, DEAD, JUMPING, FALLING, COYOTE, DASHING, ATTACK }
 var current_state = States.FALLING
@@ -217,9 +219,9 @@ func damage() -> void:
 			Engine.time_scale = 0
 			death_timer.start() #Starts the time where you slow down
 					
-func _on_damagetaken(health: Variant) -> void:
+func _on_damagetaken() -> void:
 	
-	Engine.time_scale = 0.5 # slows down time
+	Engine.time_scale = 0.05 # slows down time
 	death_timer.start() # Replace with function body.
 	anisprite.modulate = Color.RED # turns me guy red
 
@@ -228,7 +230,8 @@ func _on_death_timer_timeout() -> void:
 	anisprite.modulate = Color.WHITE # resets color
 	position = Vector2(0,0)	# change this to player respawn
 	
-	
+func random_ass_calling(pos):
+	random_ass_func.emit(pos)
 func heal() -> void:
 	health += 1
 

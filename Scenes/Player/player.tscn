@@ -227,7 +227,7 @@ process_material = SubResource("ParticleProcessMaterial_2ygrm")
 stream = ExtResource("7_0u5uq")
 
 [node name="Death_timer" type="Timer" parent="." unique_id=1327773056]
-wait_time = 0.5
+wait_time = 0.05
 one_shot = true
 
 [connection signal="damagetaken" from="." to="." method="_on_damagetaken"]
