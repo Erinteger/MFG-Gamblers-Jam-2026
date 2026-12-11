@@ -8,12 +8,18 @@ signal hit(type)
 const HIGHENTR_1 = preload("uid://i47noyyhj1sk")
 const HIGHENTR_2 = preload("uid://c02ypqsrti45q")
 
+# Middle entrance rooms
+const MIDENTR_1 = preload("uid://cvuhmwy1fa42f")
+
 #low entrance rooms
 const LOWENTR_1 = preload("uid://4k77r4q41iai")
 const MAZE_2 = preload("uid://djih4okujqiih")
 
 # maze rooms
 const MAZE_1 = preload("uid://bmwi4lg2fsd0e")
+
+# Tristan
+const TRISTAN = preload("uid://dhtijjgm55cwr")
 
 const ELEVATOR_LEFT = preload("uid://nljjt62ikj8o")
 const ELEVATOR_RIGHT = preload("uid://k5vjktgxfq8x")
@@ -30,8 +36,21 @@ var amount_of_rooms: int
 var generated_rooms: Array[Node2D] = []
 
 # Available rooms and diffculty (diffculty is weights for generation) (arrays are linked index 0 for room scenes and index 0 in room diffculty tell the code the room and its diffculty)
-var room_scenes = [HIGHENTR_1, HIGHENTR_2, LOWENTR_1, MAZE_1, MAZE_2]
-var room_diffculty = [0, 0, 0, 0, 0] # need to give a proper difficulty for each room
+var room_scenes = [
+HIGHENTR_1, HIGHENTR_2,
+MIDENTR_1,
+LOWENTR_1,
+MAZE_1, MAZE_2,
+TRISTAN
+]
+
+var room_diffculty = [
+0, 0, # High entrance
+0, # Mid entrance
+0, # Low entrance
+0, 0, # Maze
+0 # Tristan
+] # need to give a proper difficulty for each room
 
 #------------------
 # generation
