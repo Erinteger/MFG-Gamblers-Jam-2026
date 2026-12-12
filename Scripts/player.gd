@@ -215,7 +215,7 @@ func damage() -> void:
 		#will add dammage direction eventually
 		if health == 0:
 			current_state = States.DEAD # death logic goes here
-			Engine.time_scale = 0
+			Engine.time_scale = 0.5
 			death_timer.start() #Starts the time where you slow down
 					
 func _on_damagetaken(health: Variant) -> void:
