@@ -93,7 +93,6 @@ func _on_cyote_time_timeout() -> void: # called when coyote time ends
 		current_state = States.FALLING
 	
 func _physics_process(delta: float) -> void:
-	print(current_state == States.DEAD)
 	if generate == true and current_state != States.DEAD:
 		check_state()
 		if velocity.x > 0: # Manages sprite facing direction
@@ -231,11 +230,6 @@ func damage() -> void:
 		else:
 			respawn_timer.start() #Starts the time where you slow down
 					
-func _on_damagetaken(health: Variant) -> void:
-	Engine.time_scale = 0.5 # slows down time
-	respawn_timer.start() # Replace with function body.
-	anisprite.modulate = Color.RED # turns me guy red
-
 func _on_respawn_timer_timeout() -> void:
 	Engine.time_scale = 1 #sets speed back to normal
 	anisprite.modulate = Color.WHITE # resets color
