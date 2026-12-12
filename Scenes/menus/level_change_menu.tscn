@@ -11,6 +11,35 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_75ori")
 
+[node name="background" type="Control" parent="." unique_id=1901394270]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="background" unique_id=1616787479]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 17.0
+offset_right = 564.0
+offset_bottom = 694.0
+color = Color(0.25929385, 0.25929365, 0.25929374, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="background" unique_id=536886614]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 77.0
+offset_right = 426.0
+offset_bottom = 431.0
+color = Color(0.14767182, 0.14767179, 0.14767185, 1)
+
+[node name="Title" type="RichTextLabel" parent="background" unique_id=878867158]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 32.0
+offset_right = 443.0
+offset_bottom = 72.0
+text = "Elevator:"
+
 [node name="Crank" type="Control" parent="." unique_id=1102716593]
 anchors_preset = 0
 offset_right = 40.0
@@ -19,34 +48,43 @@ focus_mode = 1
 
 [node name="accept" type="Button" parent="Crank" unique_id=1225304308]
 layout_mode = 0
-offset_left = 211.0
-offset_top = 1260.0
-offset_right = 413.0
-offset_bottom = 1291.0
+offset_left = 55.0
+offset_top = 617.0
+offset_right = 257.0
+offset_bottom = 648.0
 text = "ACCEPT YOUR CRANKING"
 
 [node name="Crankbuttondown" type="Button" parent="Crank" unique_id=1809481612]
 layout_mode = 0
-offset_left = 222.0
-offset_top = 1192.0
-offset_right = 403.0
-offset_bottom = 1248.0
+offset_left = 55.0
+offset_top = 535.0
+offset_right = 236.0
+offset_bottom = 591.0
 text = "CRANK DOWN"
 
 [node name="Crankbuttonup" type="Button" parent="Crank" unique_id=1151985092]
 layout_mode = 0
-offset_left = 218.0
-offset_top = 1115.0
-offset_right = 400.0
-offset_bottom = 1173.0
+offset_left = 55.0
+offset_top = 450.0
+offset_right = 237.0
+offset_bottom = 508.0
 text = "CRANK UP"
 
 [node name="Crank level and current level" type="RichTextLabel" parent="Crank" unique_id=311491654]
 layout_mode = 0
-offset_left = 213.0
-offset_top = 1056.0
-offset_right = 403.0
-offset_bottom = 1096.0
+offset_left = 240.0
+offset_top = 459.0
+offset_right = 430.0
+offset_bottom = 499.0
+text = "current level"
+
+[node name="Cost" type="RichTextLabel" parent="Crank" unique_id=211826574]
+layout_mode = 0
+offset_left = 239.0
+offset_top = 542.0
+offset_right = 429.0
+offset_bottom = 582.0
+text = "Cost"
 
 [connection signal="pressed" from="Crank/accept" to="." method="_on_accept_pressed"]
 [connection signal="pressed" from="Crank/Crankbuttondown" to="." method="_on_crankbuttondown_pressed"]

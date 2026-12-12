@@ -56,7 +56,6 @@ var room_diffculty = [ # need to give a proper difficulty for each room
 1, 6, 4, 1,# Maze
 1 # Tristan
 ]
-
 #------------------
 # generation
 #------------------

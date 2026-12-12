@@ -10,5 +10,4 @@ func _ready() -> void:
 
 func _on_body_entered(body: CharacterBody2D) -> void:
 	if body.name == "Player":# Damages collided node if it is in player group (in other words if its the player)
-		print("calling damage") 
 		body.damage()
