@@ -71,10 +71,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d0u6y"]
-size = Vector2(48, 20)
+size = Vector2(43, 65)
 
 [node name="EnemyType1" type="CharacterBody2D" unique_id=1091738770 groups=["enemy"]]
-collision_layer = 3
+collision_layer = 0
 collision_mask = 20
 script = ExtResource("1_jgb1p")
 
@@ -94,11 +94,11 @@ collision_mask = 2
 hit_from_inside = true
 
 [node name="Hit_player_area" type="Area2D" parent="." unique_id=1708987333]
-collision_layer = 255
-collision_mask = 255
+collision_layer = 0
+collision_mask = 3
 
 [node name="Hit_collision" type="CollisionShape2D" parent="Hit_player_area" unique_id=252481914]
-position = Vector2(-13, -17)
+position = Vector2(-5.5, -3.5)
 shape = SubResource("RectangleShape2D_d0u6y")
 
 [connection signal="area_entered" from="Hit_player_area" to="." method="_on_hit_player_area_area_entered"]
