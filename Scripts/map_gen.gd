@@ -51,7 +51,7 @@ TRISTAN # Tristan
 
 var room_diffculty = [ # need to give a proper difficulty for each room
 2, 4, 3, # High entrance
-5, # Mid entrance
+5, 0, # Mid entrance
 1, 5,# Low entrance
 1, 6, 4, 1,# Maze
 1 # Tristan

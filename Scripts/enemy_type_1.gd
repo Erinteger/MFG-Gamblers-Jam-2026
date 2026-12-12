@@ -9,6 +9,10 @@ var direction = 1
 @onready var player_detect: RayCast2D = $PlayerDetect
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var collision_left: CollisionShape2D = $Area2D/Collision_left
+@onready var collision_right: CollisionShape2D = $Area2D/Collision_right
+@onready var hit_collision: CollisionShape2D = $Hit_player_area/Hit_collision
+@onready var hit_player_offset = hit_collision.position.x # allows for moving the attack box to oposite side
 
 signal hit(type)
 
@@ -20,9 +24,12 @@ func _physics_process(_delta: float) -> void:
 		if direction == 1:
 			direction =  -1
 			animated_sprite_2d.flip_h = false
+			hit_collision.position.x = hit_player_offset
 		elif direction == -1:
 			direction = 1
 			animated_sprite_2d.flip_h = true
+			hit_collision.position.x = -(hit_player_offset)
+
 	velocity = get_gravity()
 
 	velocity.x = direction * SPEED
@@ -31,5 +38,14 @@ func _physics_process(_delta: float) -> void:
 
 func die():
 	# prior death logic
-	
 	queue_free()
+
+
+
+
+
+
+
+func _on_hit_player_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.damage()
