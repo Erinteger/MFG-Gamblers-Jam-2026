@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpswn1fvsbnge"]
 
 [ext_resource type="Script" uid="uid://cpcgtmvp7iwse" path="res://Scripts/death_screen.gd" id="1_4or83"]
-[ext_resource type="Texture2D" uid="uid://bes088fyiqkd4" path="res://Assets/Sprites/Mole_Reference.png" id="1_8ng3y"]
+[ext_resource type="Texture2D" uid="uid://cknqx2188yojq" path="res://Assets/Sprites/mole_health_icon.png" id="2_4or83"]
 
 [node name="Death Screen" type="Control" unique_id=1845373281]
 layout_mode = 3
@@ -57,7 +57,7 @@ grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
-texture = ExtResource("1_8ng3y")
+texture = ExtResource("2_4or83")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1506724088]
 anchor_mode = 0
