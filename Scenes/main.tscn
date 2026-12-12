@@ -26,4 +26,5 @@ position = Vector2(856, 1131)
 [connection signal="generate" from="Main menu" to="Map gen" method="_on_main_menu_generate"]
 [connection signal="generate" from="Main menu" to="Player" method="_on_main_menu_generate"]
 [connection signal="hit" from="Map gen" to="Player" method="_on_hit_enemy"]
+[connection signal="damagetaken" from="Player" to="." method="_on_player_damagetaken"]
 [connection signal="lostlife" from="Player" to="." method="_on_player_lostlife"]

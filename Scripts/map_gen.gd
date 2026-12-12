@@ -11,6 +11,7 @@ const HIGHENTR_3 = preload("uid://p04i5grjf70k")
 
 # Middle entrance rooms
 const MIDENTR_1 = preload("uid://cvuhmwy1fa42f")
+const MIDENTR_2 = preload("uid://bpcsikyvqmgbs")
 
 #low entrance rooms
 const LOWENTR_1 = preload("uid://4k77r4q41iai")
@@ -42,18 +43,26 @@ var generated_rooms: Array[Node2D] = []
 # Available rooms and diffculty (diffculty is weights for generation) (arrays are linked index 0 for room scenes and index 0 in room diffculty tell the code the room and its diffculty)
 var room_scenes = [
 HIGHENTR_1, HIGHENTR_2, HIGHENTR_3, # High entrance
-MIDENTR_1, # Mid entrance
+MIDENTR_1, MIDENTR_2,# Mid entrance
 LOWENTR_1, LOWENTR_2, # Low entrance
 MAZE_1, MAZE_2, MAZE_3, MAZE_4, # Maze
 TRISTAN # Tristan
 ]
 
 var room_diffculty = [ # need to give a proper difficulty for each room
+<<<<<<< HEAD
+0, 0, 0, # High entrance
+0, 0,# Mid entrance
+0, 0,# Low entrance
+0, 0, 0, 0,# Maze
+0 # Tristan
+=======
 2, 4, 3, # High entrance
 5, # Mid entrance
 1, 5,# Low entrance
 1, 6, 4, 1,# Maze
 1 # Tristan
+>>>>>>> f15427277b6c8baf4c8a4b60e838cecbc87ed05c
 ]
 
 #------------------

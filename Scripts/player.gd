@@ -226,12 +226,16 @@ func damage() -> void:
 				death_timer.start()
 		else:
 			respawn_timer.start() #Starts the time where you slow down
+<<<<<<< HEAD
 
 func _on_damagetaken(_health: Variant) -> void:
 	Engine.time_scale = 0.5 # slows down time
 	respawn_timer.start() # Replace with function body.
 	anisprite.modulate = Color.RED # turns me guy red
 
+=======
+					
+>>>>>>> 5cf410909143d6835660785cfc4900dcf6775959
 func _on_respawn_timer_timeout() -> void:
 	Engine.time_scale = 1 #sets speed back to normal
 	anisprite.modulate = Color.WHITE # resets color
