@@ -34,6 +34,7 @@ var current_respawn: Vector2
 
 #animation handling
 @onready var anisprite = $AnimatedSprite2D
+@onready var death_anim = $DeathAnimation
 @onready var dash_time: Timer = $Dash_time
 @onready var dash_cooldown: Timer = $Dash_cooldown
 @onready var dashparticles: GPUParticles2D = $Dashparticles
@@ -41,6 +42,7 @@ var current_respawn: Vector2
 # sound initialisation
 
 @onready var dash_sound = $Dash_sound
+@onready var death_sound = $Death_sound
 
 # attack variables
 @onready var death_timer: Timer = $Death_timer
@@ -91,6 +93,7 @@ func _on_cyote_time_timeout() -> void: # called when coyote time ends
 		current_state = States.FALLING
 	
 func _physics_process(delta: float) -> void:
+	print(current_state == States.DEAD)
 	if generate == true and current_state != States.DEAD:
 		check_state()
 		if velocity.x > 0: # Manages sprite facing direction
@@ -210,11 +213,15 @@ func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 #Death/ damage logic
 func damage() -> void:
 	print("OW")
+	current_state = States.DEAD
+	dashparticles.hide()
 	if health > 0 and respawn_timer.time_left == 0:
-		current_state = States.DEAD
 		health -= 1
 		damagetaken.emit(health)
 		#will add dammage direction eventually
+		death_anim.play("Death")
+		death_sound.play()
+		anisprite.hide()
 		if health == 0:
 			lives -= 1
 			Engine.time_scale = 0.5
@@ -235,12 +242,14 @@ func _on_respawn_timer_timeout() -> void:
 	position.x = current_respawn.x	# change this to player respawn
 	position.y = current_respawn.y
 	current_state = States.FALLING
+	anisprite.show()
 	
 func _on_death_timer_timeout() -> void:
 	Engine.time_scale = 1
 	anisprite.modulate = Color.WHITE
 	lostlife.emit(lives)
 	print("death screen!")
+	anisprite.show()
 
 	
 	
