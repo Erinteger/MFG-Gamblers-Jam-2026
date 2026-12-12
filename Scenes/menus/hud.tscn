@@ -1,7 +1,32 @@
 [gd_scene format=3 uid="uid://dvda3y0k8phrj"]
 
 [ext_resource type="PackedScene" uid="uid://bpswn1fvsbnge" path="res://Scenes/menus/death_screen.tscn" id="1_ccrvs"]
+[ext_resource type="Texture2D" uid="uid://cuosfqamfbap" path="res://Assets/Sprites/reweing_screen1.png" id="2_48xrr"]
+[ext_resource type="Texture2D" uid="uid://bc2sfng7r52ve" path="res://Assets/Sprites/reweing_screen2.png" id="3_hcyla"]
+[ext_resource type="AudioStream" uid="uid://b1g0sdut16kdu" path="res://Assets/Sounds/rewind_sound.mp3" id="4_hcyla"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_12j5o"]
+frames = 2
+frame_0/texture = ExtResource("2_48xrr")
+frame_0/duration = 0.25
+frame_1/texture = ExtResource("3_hcyla")
+frame_1/duration = 0.25
 
 [node name="HUD" type="CanvasLayer" unique_id=1804878483]
 
 [node name="Death_Screen" parent="." unique_id=1845373281 instance=ExtResource("1_ccrvs")]
+visible = false
+
+[node name="Rewind_sound" type="AudioStreamPlayer2D" parent="." unique_id=685500010]
+stream = ExtResource("4_hcyla")
+volume_db = -10.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=168891834]
+visible = false
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AnimatedTexture_12j5o")
