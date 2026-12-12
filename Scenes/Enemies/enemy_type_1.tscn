@@ -74,7 +74,6 @@ animations = [{
 size = Vector2(43, 65)
 
 [node name="EnemyType1" type="CharacterBody2D" unique_id=1091738770 groups=["enemy"]]
-collision_layer = 0
 collision_mask = 20
 script = ExtResource("1_jgb1p")
 

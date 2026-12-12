@@ -6,8 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://2jele6meowkh" path="res://Assets/Sprites/mole_slash.png" id="3_gk6dx"]
 [ext_resource type="Texture2D" uid="uid://cn1l86wrx86dt" path="res://Assets/Sprites/mole_reference_tall.png" id="3_htcer"]
 [ext_resource type="Texture2D" uid="uid://cv1vqki1hyq62" path="res://Assets/Sprites/mole_run_no_smile_tall.png" id="4_dd0ac"]
-[ext_resource type="Texture2D" uid="uid://dah7xvlvlwhyk" path="res://Assets/Sprites/starry.png" id="6_dd0ac"]
 [ext_resource type="AudioStream" uid="uid://cp46ro6en4uki" path="res://Assets/Sounds/dash.mp3" id="7_0u5uq"]
+[ext_resource type="Texture2D" uid="uid://cnu66qsym1xl4" path="res://Assets/Sprites/dash_cloud.png" id="7_gk6dx"]
 [ext_resource type="AudioStream" uid="uid://dx0xw1hopyj" path="res://Assets/Sounds/explosion.mp3" id="9_gk6dx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_06tpx"]
@@ -343,7 +343,7 @@ initial_velocity_min = 20.0
 initial_velocity_max = 80.0
 gravity = Vector3(0, 0, 0)
 scale_min = 2.0
-scale_max = 5.0
+scale_max = 2.0
 
 [node name="Player" type="CharacterBody2D" unique_id=2121535171 groups=["player"]]
 collision_layer = 145
@@ -400,9 +400,10 @@ wait_time = 0.2
 one_shot = true
 
 [node name="Dashparticles" type="GPUParticles2D" parent="." unique_id=263029969]
+texture_filter = 1
 emitting = false
 amount = 30
-texture = ExtResource("6_dd0ac")
+texture = ExtResource("7_gk6dx")
 lifetime = 0.3
 one_shot = true
 process_material = SubResource("ParticleProcessMaterial_2ygrm")
