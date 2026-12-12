@@ -7,15 +7,14 @@ extends CharacterBody2D
 var direction = 1
 
 @onready var player_detect: RayCast2D = $PlayerDetect
-
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-
-signal hit(type)
 
 func _physics_process(_delta: float) -> void:
 	animated_sprite_2d.play("default")
 	if player_detect.is_colliding():
-		pass
+		var hit = player_detect.get_collider()
+		if hit.is_in_group("player"):
+			die()
 	if is_on_wall():
 		if direction == 1:
 			direction =  -1
@@ -30,6 +29,4 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func die():
-	# prior death logic
-	
 	queue_free()

@@ -179,10 +179,10 @@ func dash() -> void:
 			direction.x = -1 if anisprite.flip_h else 1 
 		velocity = direction.normalized() * dash_speed
 		dash_time.start()
-		
+
 func dash_reset() -> void:
 	dash_cooldown.start()
-	
+
 func dashparticle():
 	dashparticles.show()
 	dashparticles.restart()
@@ -208,7 +208,6 @@ func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
 		body.die()
 
-
 #Death/ damage logic
 func damage() -> void:
 	current_state = States.DEAD
@@ -227,8 +226,8 @@ func damage() -> void:
 				death_timer.start()
 		else:
 			respawn_timer.start() #Starts the time where you slow down
-					
-func _on_damagetaken(health: Variant) -> void:
+
+func _on_damagetaken(_health: Variant) -> void:
 	Engine.time_scale = 0.5 # slows down time
 	respawn_timer.start() # Replace with function body.
 	anisprite.modulate = Color.RED # turns me guy red
@@ -247,15 +246,9 @@ func _on_death_timer_timeout() -> void:
 	lostlife.emit(lives)
 	anisprite.show()
 
-	
-	
 func heal() -> void:
 	health += 1
 
-func _on_hit_enemy(type: Variant) -> void:
-	if type == "SQUISH":
-		score+=3
-		
 func set_respawn_pos(pos: Vector2) -> void:
 	current_respawn = pos
 
