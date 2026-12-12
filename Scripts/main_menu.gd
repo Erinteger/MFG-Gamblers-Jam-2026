@@ -17,3 +17,4 @@ func _on_button_pressed() -> void: # on start button pressed
 	generate.emit()
 	start_button.release_focus()
 	hide()
+	$CanvasLayer.hide()
