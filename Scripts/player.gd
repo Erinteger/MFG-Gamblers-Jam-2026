@@ -28,6 +28,7 @@ enum States  { GROUNDED, DEAD, JUMPING, FALLING, COYOTE, DASHING, ATTACK }
 var current_state = States.FALLING
 var health = 3
 var score = 0
+var current_respawn: Vector2
 
 #animation handling
 @onready var anisprite = $AnimatedSprite2D
@@ -218,7 +219,6 @@ func damage() -> void:
 			death_timer.start() #Starts the time where you slow down
 					
 func _on_damagetaken(health: Variant) -> void:
-	
 	Engine.time_scale = 0.5 # slows down time
 	death_timer.start() # Replace with function body.
 	anisprite.modulate = Color.RED # turns me guy red
@@ -226,7 +226,9 @@ func _on_damagetaken(health: Variant) -> void:
 func _on_death_timer_timeout() -> void:
 	Engine.time_scale = 1 #sets speed back to normal
 	anisprite.modulate = Color.WHITE # resets color
-	position = Vector2(0,0)	# change this to player respawn
+	position.x = current_respawn.x	# change this to player respawn
+	position.y = current_respawn.y
+	print(current_respawn)
 	
 	
 func heal() -> void:
@@ -235,6 +237,9 @@ func heal() -> void:
 func _on_hit_enemy(type: Variant) -> void:
 	if type == "SQUISH":
 		score+=3
+		
+func set_respawn_pos(pos: Vector2) -> void:
+	current_respawn = pos
 
 #----------------------
 #signals

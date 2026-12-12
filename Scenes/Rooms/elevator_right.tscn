@@ -228,4 +228,7 @@ texture_filter = 1
 position = Vector2(3, 73)
 sprite_frames = SubResource("SpriteFrames_61ot5")
 
+[node name="Player_respawn" type="Marker2D" parent="." unique_id=1251608211]
+position = Vector2(64, 1216)
+
 [connection signal="body_entered" from="player detector" to="." method="_on_player_detector_body_entered"]
