@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bpswn1fvsbnge"]
 
+[ext_resource type="Script" uid="uid://cpcgtmvp7iwse" path="res://Scripts/death_screen.gd" id="1_4or83"]
 [ext_resource type="Texture2D" uid="uid://bes088fyiqkd4" path="res://Assets/Sprites/Mole_Reference.png" id="1_8ng3y"]
 
 [node name="Death Screen" type="Control" unique_id=1845373281]
@@ -9,10 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1506724088]
-anchor_mode = 0
-enabled = false
+script = ExtResource("1_4or83")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1790203593]
 layout_mode = 1
@@ -23,25 +21,27 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="RichTextLabel" type="RichTextLabel" parent="ColorRect" unique_id=1694068706]
+[node name="LivesText" type="RichTextLabel" parent="." unique_id=1694068706]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -56.0
+offset_left = -284.0
 offset_top = -49.5
-offset_right = 178.0
+offset_right = 284.0
 offset_bottom = 49.5
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
+offset_transform_position = Vector2(100, 0)
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 64
 text = "Lives: 3"
+horizontal_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=445068713]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=445068713]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
@@ -58,3 +58,7 @@ grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
 texture = ExtResource("1_8ng3y")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1506724088]
+anchor_mode = 0
+enabled = false

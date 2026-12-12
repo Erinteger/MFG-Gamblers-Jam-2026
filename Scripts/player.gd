@@ -22,6 +22,7 @@ var canCoyote = false
 
 #signal for health to come to the game menu
 signal damagetaken(health)
+signal lostlife(lives)
 
 # alive dead state + health
 enum States  { GROUNDED, DEAD, JUMPING, FALLING, COYOTE, DASHING, ATTACK }
@@ -43,6 +44,7 @@ var current_respawn: Vector2
 
 # attack variables
 @onready var death_timer: Timer = $Death_timer
+@onready var respawn_timer: Timer = $Respawn_timer
 @onready var attack_timer = $Attack_timer
 @onready var attack_box = $attack_hitbox/CollisionShape2D
 @onready var attack_box_offset = attack_box.position.x # allows for moving the attack box to oposite side
@@ -55,9 +57,6 @@ var can_attack = true
 
 func _ready() -> void:
 	dashparticles.hide()
-
-
-
 
 func check_state() -> void: # Updates state depending on whether mole is grounded or can access coyote time
 	if current_state != States.DASHING:
@@ -92,7 +91,7 @@ func _on_cyote_time_timeout() -> void: # called when coyote time ends
 		current_state = States.FALLING
 	
 func _physics_process(delta: float) -> void:
-	if generate == true:
+	if generate == true and current_state != States.DEAD:
 		check_state()
 		if velocity.x > 0: # Manages sprite facing direction
 			anisprite.flip_h = false
@@ -102,6 +101,7 @@ func _physics_process(delta: float) -> void:
 			attack_box.position.x = -(attack_box_offset)
 		
 		# Movement
+		
 		
 		if Input.is_action_just_pressed("jump"):
 			jump()
@@ -210,27 +210,38 @@ func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 #Death/ damage logic
 func damage() -> void:
 	print("OW")
-	if health > 0 and death_timer.time_left == 0:
+	if health > 0 and respawn_timer.time_left == 0:
+		current_state = States.DEAD
 		health -= 1
 		damagetaken.emit(health)
 		#will add dammage direction eventually
 		if health == 0:
-			current_state = States.DEAD # death logic goes here
 			lives -= 1
 			Engine.time_scale = 0.5
-			death_timer.start() #Starts the time where you slow down
+			if lives >= 0:
+				death_timer.start()
+				print("lives lost")
+		else:
+			respawn_timer.start() #Starts the time where you slow down
 					
 func _on_damagetaken(health: Variant) -> void:
 	Engine.time_scale = 0.5 # slows down time
-	death_timer.start() # Replace with function body.
+	respawn_timer.start() # Replace with function body.
 	anisprite.modulate = Color.RED # turns me guy red
 
-func _on_death_timer_timeout() -> void:
+func _on_respawn_timer_timeout() -> void:
 	Engine.time_scale = 1 #sets speed back to normal
 	anisprite.modulate = Color.WHITE # resets color
 	position.x = current_respawn.x	# change this to player respawn
 	position.y = current_respawn.y
-	print(current_respawn)
+	current_state = States.FALLING
+	
+func _on_death_timer_timeout() -> void:
+	Engine.time_scale = 1
+	anisprite.modulate = Color.WHITE
+	lostlife.emit(lives)
+	print("death screen!")
+
 	
 	
 func heal() -> void:
