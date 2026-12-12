@@ -13,6 +13,5 @@ func _process(delta: float) -> void:
 
 
 func _on_player_damagetaken(health: Variant) -> void:
-	print("damage taken")
 	healthlabel.clear()
 	healthlabel.append_text("Health:" + str(health) + "/3")

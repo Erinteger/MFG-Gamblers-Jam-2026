@@ -94,7 +94,8 @@ func _on_cyote_time_timeout() -> void: # called when coyote time ends
 	
 func _physics_process(delta: float) -> void:
 	if generate == true and current_state != States.DEAD:
-		check_state()
+		if current_state != States.ATTACK:
+			check_state()
 		if velocity.x > 0: # Manages sprite facing direction
 			anisprite.flip_h = false
 			attack_box.position.x = attack_box_offset
