@@ -27,6 +27,7 @@ signal damagetaken(health)
 enum States  { GROUNDED, DEAD, JUMPING, FALLING, COYOTE, DASHING, ATTACK }
 var current_state = States.FALLING
 var health = 3
+var lives = 3
 var score = 0
 var current_respawn: Vector2
 
@@ -215,6 +216,7 @@ func damage() -> void:
 		#will add dammage direction eventually
 		if health == 0:
 			current_state = States.DEAD # death logic goes here
+			lives -= 1
 			Engine.time_scale = 0.5
 			death_timer.start() #Starts the time where you slow down
 					

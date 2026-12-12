@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bpvlch557dskq" path="res://Scenes/Rooms/map_gen.tscn" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://badrieug0db8x" path="res://Scenes/Player/player.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://cq71d2r01mjh2" path="res://Scenes/menus/main_menu.tscn" id="1_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://bpswn1fvsbnge" path="res://Scenes/menus/death_screen.tscn" id="4_jjvhh"]
 
 [node name="Main" type="Node2D" unique_id=1878519089]
 
@@ -14,6 +15,8 @@
 position = Vector2(188, 1310)
 collision_layer = 2
 collision_mask = 3
+
+[node name="Death Screen" parent="." unique_id=1845373281 instance=ExtResource("4_jjvhh")]
 
 [connection signal="generate" from="Main menu" to="Map gen" method="_on_main_menu_generate"]
 [connection signal="generate" from="Main menu" to="Player" method="_on_main_menu_generate"]
