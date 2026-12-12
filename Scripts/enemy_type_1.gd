@@ -36,10 +36,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func die():
-<<<<<<< HEAD
 	# prior death logic
-=======
->>>>>>> a248cd802546f815c3a030f7f66973849a4ed667
 	queue_free()
 
 
