@@ -211,7 +211,6 @@ func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 
 #Death/ damage logic
 func damage() -> void:
-	print("OW")
 	current_state = States.DEAD
 	dashparticles.hide()
 	if health > 0 and respawn_timer.time_left == 0:
@@ -226,7 +225,6 @@ func damage() -> void:
 			Engine.time_scale = 0.5
 			if lives >= 0:
 				death_timer.start()
-				print("lives lost")
 		else:
 			respawn_timer.start() #Starts the time where you slow down
 					
@@ -242,7 +240,6 @@ func _on_death_timer_timeout() -> void:
 	Engine.time_scale = 1
 	anisprite.modulate = Color.WHITE
 	lostlife.emit(lives)
-	print("death screen!")
 	anisprite.show()
 
 	
