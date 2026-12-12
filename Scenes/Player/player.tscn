@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://badrieug0db8x"]
 
 [ext_resource type="Script" uid="uid://h54oaefyjld2" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://dbsj4g2ol3ndc" path="res://icon.svg" id="2_htcer"]
 [ext_resource type="Texture2D" uid="uid://bj12koxojh4bt" path="res://Assets/Sprites/explosion_sprite_sheet.png" id="2_jlvik"]
 [ext_resource type="Texture2D" uid="uid://b5rcv0pm0nsry" path="res://Assets/Sprites/mole_jump1.png" id="2_mtuoh"]
+[ext_resource type="Texture2D" uid="uid://2jele6meowkh" path="res://Assets/Sprites/mole_slash.png" id="3_gk6dx"]
 [ext_resource type="Texture2D" uid="uid://cn1l86wrx86dt" path="res://Assets/Sprites/mole_reference_tall.png" id="3_htcer"]
 [ext_resource type="Texture2D" uid="uid://cv1vqki1hyq62" path="res://Assets/Sprites/mole_run_no_smile_tall.png" id="4_dd0ac"]
 [ext_resource type="Texture2D" uid="uid://dah7xvlvlwhyk" path="res://Assets/Sprites/starry.png" id="6_dd0ac"]
@@ -161,6 +161,22 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8gbba"]
 size = Vector2(12, 25.5)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5u0x"]
+atlas = ExtResource("3_gk6dx")
+region = Rect2(0, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_po18e"]
+atlas = ExtResource("3_gk6dx")
+region = Rect2(64, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v37cr"]
+atlas = ExtResource("3_gk6dx")
+region = Rect2(0, 128, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8d028"]
+atlas = ExtResource("3_gk6dx")
+region = Rect2(64, 128, 64, 128)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_mtuoh"]
 atlas = ExtResource("2_mtuoh")
 region = Rect2(128, 128, 64, 128)
@@ -229,11 +245,20 @@ region = Rect2(64, 256, 64, 128)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_htcer")
+"texture": SubResource("AtlasTexture_h5u0x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_po18e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v37cr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8d028")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Attack",
-"speed": 1.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -344,7 +369,7 @@ z_index = 5
 texture_filter = 1
 position = Vector2(1, 1)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
-animation = &"Idle"
+animation = &"Attack"
 autoplay = "Idle"
 offset = Vector2(0, -32)
 
@@ -370,7 +395,8 @@ wait_time = 0.1
 one_shot = true
 
 [node name="Attack_timer" type="Timer" parent="." unique_id=1127550092]
-wait_time = 0.1
+process_callback = 0
+wait_time = 0.2
 one_shot = true
 
 [node name="Dashparticles" type="GPUParticles2D" parent="." unique_id=263029969]
