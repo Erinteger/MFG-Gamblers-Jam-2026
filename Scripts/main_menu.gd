@@ -1,5 +1,6 @@
 extends Control
-@onready var start_button: Button = $"Start button"
+@onready var start_button: Button = $CanvasLayer/Start_button
+@onready var exit_button: Button = $CanvasLayer/Exit_button
 
 signal generate
 
@@ -18,3 +19,7 @@ func _on_button_pressed() -> void: # on start button pressed
 	start_button.release_focus()
 	hide()
 	$CanvasLayer.hide()
+
+
+func _on_exit_button_pressed() -> void:
+	get_tree().quit()
