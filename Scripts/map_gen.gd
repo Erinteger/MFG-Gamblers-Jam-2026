@@ -1,6 +1,7 @@
 extends Node2D
 
-signal hit(type)
+signal hit(type) # Unused?
+signal floor_time(amount_of_rooms)
 
 # Preloads all rooms
 
@@ -126,12 +127,14 @@ func _on_level_change_menu_diffcultyset(new_difficulty) -> void:
 	difficulty = new_difficulty
 	randomize() # randomises seed
 	amount_of_rooms = randi_range(1, 11) # gets random num between 1 and 11
+	floor_time.emit(amount_of_rooms) # yo dare move this signal to wherever it needs to be called in floor gen logic
 	generate_floor(amount_of_rooms) # generates the rooms with that random num
 
 func _on_main_menu_generate() -> void:
 	difficulty = 0
 	randomize() # randomises seed
 	amount_of_rooms = randi_range(15, 20) # gets random num between 1 and 11
+	floor_time.emit(amount_of_rooms)
 	generate_floor(amount_of_rooms) # generates the rooms with that random num
 
 #------------------

@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var HUD = $HUD
 @onready var death_screen = $HUD/Death_Screen
 @onready var spawn_point = $Spawn_point
 @onready var player = $Player
@@ -12,10 +13,10 @@ var current_floor_time: int = 0 # should be updated by map gen based on how many
 var time_bonus: float = 200.0
 
 func _ready() -> void:
-	death_screen.hide()
+	pass
 	
 func _process(delta: float) -> void:
-	pass
+	HUD.update_timer(floor_timer.time_left)
 	
 func _on_player_damagetaken() -> void:
 	rewind_sound.global_position = player.global_position
@@ -39,7 +40,10 @@ func calc_floor_money() -> Array: # calculate extra money bonuses for time and k
 	money += bonus
 	
 	return [hitCost, timeLeft, debt] # return to elevator menu to be displayed?
-	
-	
-	
-	
+
+func floor_start() -> void:
+	floor_timer.wait_time = current_floor_time
+	floor_timer.start()
+
+func calc_floor_time(amount_of_rooms: Variant) -> void:
+	current_floor_time = 15 * amount_of_rooms
