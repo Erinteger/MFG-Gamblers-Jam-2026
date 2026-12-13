@@ -19,3 +19,6 @@ func update_timer(time_left) -> void:
 	
 	#set text
 	time_txt.text = (mins_str + ":" + secs_str)
+	
+func time_up() -> void:
+	timer.hide()

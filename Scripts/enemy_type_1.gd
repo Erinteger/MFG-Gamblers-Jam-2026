@@ -9,8 +9,6 @@ var direction = 1
 
 @onready var player_detect = $PlayerDetect
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var collision_left: CollisionShape2D = $Area2D/Collision_left
-@onready var collision_right: CollisionShape2D = $Area2D/Collision_right
 @onready var hit_collision: CollisionShape2D = $Hit_player_area/Hit_collision
 @onready var hit_player_offset = hit_collision.position.x # allows for moving the attack box to oposite side
 

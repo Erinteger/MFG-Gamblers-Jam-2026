@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+var time_up = false
+
 # vars for movement. mesured in pixels per second (assumed)
 @export var SPEED = 600.0
 var standard_speed = SPEED
@@ -23,6 +25,7 @@ var canCoyote = false
 #signal for health to come to the game menu
 signal damagetaken()
 signal killedenemy()
+signal runover()
 
 # alive dead state + health
 enum States  { GROUNDED, DEAD, JUMPING, FALLING, COYOTE, DASHING, ATTACK }
@@ -209,19 +212,24 @@ func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
 		killed_enemy()
 		body.die()
+	elif body.is_in_group("entity"):
+		body.reset()
 
 #Death/ damage logic
 func damage() -> void:
 	current_state = States.DEAD
 	dashparticles.hide()
 	if respawn_timer.time_left == 0:
-		hitsTaken += 1
-		damagetaken.emit()
-		#will add dammage direction eventually
-		death_anim.play("Death")
-		death_sound.play()
-		anisprite.hide()
-		respawn_timer.start() #Starts the time where you slow down
+		if not time_up:
+			hitsTaken += 1
+			damagetaken.emit()
+			#will add dammage direction eventually
+			death_anim.play("Death")
+			death_sound.play()
+			anisprite.hide()
+			respawn_timer.start() #Starts the time where you slow down
+		else:
+			runover.emit()
 
 #func _on_damagetaken(_health: Variant) -> void:
 	#Engine.time_scale = 0.5 # slows down time

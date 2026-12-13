@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://cq71d2r01mjh2" path="res://Scenes/menus/main_menu.tscn" id="1_jjvhh"]
 [ext_resource type="Script" uid="uid://donqhm2s3obqm" path="res://Scripts/main.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://dvda3y0k8phrj" path="res://Scenes/menus/hud.tscn" id="5_21xkr"]
-[ext_resource type="PackedScene" uid="uid://b8kfxdcf7skt8" path="res://Scenes/Enemies/entity.tscn" id="6_21xkr"]
 
 [node name="Main" type="Node2D" unique_id=1878519089]
 script = ExtResource("1_kry3j")
@@ -27,13 +26,11 @@ position = Vector2(856, 1131)
 [node name="Floor_timer" type="Timer" parent="." unique_id=1000359651]
 one_shot = true
 
-[node name="Entity" parent="." unique_id=1875216982 instance=ExtResource("6_21xkr")]
-position = Vector2(-1071, -625)
-SPEED = null
-
 [connection signal="generate" from="Main menu" to="Map gen" method="_on_main_menu_generate"]
 [connection signal="generate" from="Main menu" to="Player" method="_on_main_menu_generate"]
 [connection signal="floor_time" from="Map gen" to="." method="calc_floor_time"]
 [connection signal="hit" from="Map gen" to="Player" method="_on_hit_enemy"]
 [connection signal="damagetaken" from="Player" to="." method="_on_player_damagetaken"]
 [connection signal="killedenemy" from="Player" to="." method="_on_player_killedenemy"]
+[connection signal="runover" from="Player" to="." method="run_over"]
+[connection signal="timeout" from="Floor_timer" to="." method="_on_floor_timer_timeout"]
