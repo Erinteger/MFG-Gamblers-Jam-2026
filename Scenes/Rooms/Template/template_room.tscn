@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://barbv8r4h8vac" path="res://Scripts/Cam_change_script.gd" id="1_o32qj"]
 [ext_resource type="PackedScene" uid="uid://md7hbtc7cjgo" path="res://Scenes/Tilemaps/underground_rocky_tilemap.tscn" id="2_pfh6p"]
 [ext_resource type="PackedScene" uid="uid://cb6jvdh3vx44b" path="res://Scenes/Tilemaps/hazard_tilemap.tscn" id="3_5v081"]
+[ext_resource type="PackedScene" uid="uid://cui8lwjby0so5" path="res://Scenes/Tilemaps/background_tile.tscn" id="4_g67ab"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ygrm"]
 size = Vector2(2572, 1471)
@@ -37,5 +38,8 @@ z_index = -1
 
 [node name="Player_respawn" type="Marker2D" parent="." unique_id=1484847996]
 position = Vector2(69, 1226)
+
+[node name="background_tile" parent="." unique_id=746335526 instance=ExtResource("4_g67ab")]
+z_index = -2
 
 [connection signal="body_entered" from="player detector" to="." method="_on_player_detector_body_entered"]
