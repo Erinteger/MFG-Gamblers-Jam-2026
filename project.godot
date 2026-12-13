@@ -10,10 +10,11 @@ config_version=5
 
 [application]
 
-config/name="crank game"
+config/name="Mole Game"
+config/version="0.1"
 run/main_scene="uid://ghxlslstft47"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://cknqx2188yojq"
 
 [display]
 
