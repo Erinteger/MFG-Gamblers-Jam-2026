@@ -124,6 +124,7 @@ func generate_floor(amount_of_rooms):
 #------------------
 
 func _on_elevator_right_diffcultyset(new_difficulty) -> void: # WHY THE FUCK ISNT THIS CALLING PROPERLY
+	print("this bs ran")
 	difficulty = new_difficulty
 	randomize() # randomises seed
 	amount_of_rooms = randi_range(15, 20)

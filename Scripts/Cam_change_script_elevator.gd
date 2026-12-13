@@ -5,7 +5,7 @@ extends Node2D
 @onready var detector: Area2D = $"player detector"
 
 signal playerentered
-signal diffcultyset
+signal diffcultyset(Cranklevel)
 
 func _ready() -> void: # genuenly fogor what dis do.
 	camera.enabled = false

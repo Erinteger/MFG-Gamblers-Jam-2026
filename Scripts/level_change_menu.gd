@@ -6,7 +6,7 @@ extends CanvasLayer
 @onready var crankbuttonup: Button = $Crank/Crankbuttonup
 @onready var crank_level_and_current_level: RichTextLabel = $"Crank/Crank level and current level"
 
-signal diffcultyset
+signal diffcultyset(Cranklevel)
 
 var Cranklevel: int = 0
 
