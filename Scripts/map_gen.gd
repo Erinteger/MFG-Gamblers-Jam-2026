@@ -98,7 +98,7 @@ func generate_floor(amount_of_rooms):
 	clear_rooms()
 	var previous_room = generate_room(true, "left", 0) # creates the left elevator for first room gen
 	var previous_room_type = -1
-	for i in range(0): 
+	for i in range(amount_of_rooms): 
 		var chosen_room = get_random_room() # gets the chosen room
 		while chosen_room == previous_room_type: # checks if the room type is the same as the last one and if it is trys again
 			chosen_room = get_random_room()

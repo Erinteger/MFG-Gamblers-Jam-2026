@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://md7hbtc7cjgo" path="res://Scenes/Tilemaps/underground_rocky_tilemap.tscn" id="2_pfh6p"]
 [ext_resource type="PackedScene" uid="uid://cb6jvdh3vx44b" path="res://Scenes/Tilemaps/hazard_tilemap.tscn" id="3_5v081"]
 [ext_resource type="PackedScene" uid="uid://cui8lwjby0so5" path="res://Scenes/Tilemaps/background_tile.tscn" id="4_g67ab"]
+[ext_resource type="Texture2D" uid="uid://b2oe2rhepcrja" path="res://Assets/Tilemaps/very_good_looking_background.png" id="5_38s5d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ygrm"]
 size = Vector2(2572, 1471)
@@ -41,5 +42,11 @@ position = Vector2(69, 1226)
 
 [node name="background_tile" parent="." unique_id=746335526 instance=ExtResource("4_g67ab")]
 z_index = -2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1452280169]
+z_index = -3
+scale = Vector2(8.003125, 8.0222225)
+texture = ExtResource("5_38s5d")
+centered = false
 
 [connection signal="body_entered" from="player detector" to="." method="_on_player_detector_body_entered"]
