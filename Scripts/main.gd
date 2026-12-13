@@ -5,37 +5,41 @@ extends Node2D
 @onready var player = $Player
 @onready var rewind = $HUD/TextureRect
 @onready var rewind_sound = $HUD/Rewind_sound
+@onready var floor_timer = $Floor_timer
+
+var money: float = 0.0
+var current_floor_time: int = 0 # should be updated by map gen based on how many rooms generated for the floor
+var time_bonus: float = 200.0
 
 func _ready() -> void:
 	death_screen.hide()
 	
-
+func _process(delta: float) -> void:
+	pass
 	
-func _on_player_lostlife(lives: Variant) -> void:
-	if lives > 0:
-		death_screen.death(lives)
-	else:
-		death_screen.gameover()
-	death_screen.show()
-	await get_tree().create_timer(2).timeout # time death screen shows for
-	# resetting player variables
-	if lives > 0:
-		player.global_position = spawn_point.global_position
-		player.health = 3
-		player.current_state = player.States.FALLING
+func _on_player_damagetaken() -> void:
+	rewind_sound.global_position = player.global_position
+	await get_tree().create_timer(1).timeout
+	rewind.show()
+	rewind_sound.play()
+	await get_tree().create_timer(1).timeout
+	rewind.hide()
+	rewind_sound.stop()
 
-		death_screen.hide()
-	else:
-		get_tree().reload_current_scene()
+func _on_player_killedenemy() -> void:
+	money += 6.99
 
-
-func _on_player_damagetaken(health: Variant) -> void:
-	if health != 0:
-		rewind_sound.global_position = player.global_position
-		print("this did a thingy")
-		await get_tree().create_timer(1).timeout
-		rewind.show()
-		rewind_sound.play()
-		await get_tree().create_timer(1).timeout
-		rewind.hide()
-		rewind_sound.stop()
+func calc_floor_money() -> Array: # calculate extra money bonuses for time and kills
+	var bonus: float = 240.0
+	var hitCost = player.hitsTaken * 20
+	var timeLeft: int = roundi(floor_timer.time_left)
+	
+	bonus ++ time_bonus * (timeLeft / current_floor_time)
+	var debt = bonus < 0
+	money += bonus
+	
+	return [hitCost, timeLeft, debt] # return to elevator menu to be displayed?
+	
+	
+	
+	

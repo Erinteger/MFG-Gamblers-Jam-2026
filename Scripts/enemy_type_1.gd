@@ -48,4 +48,5 @@ func _on_hit_player_area_body_entered(body: Node2D) -> void:
 func _on_player_detect_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		body.velocity.y -= death_bounce_vel
+		body.killed_enemy()
 		die()

@@ -21,15 +21,15 @@ var jumping = false # if not jumping it will create gavity, else it is ether on 
 var canCoyote = false
 
 #signal for health to come to the game menu
-signal damagetaken(health)
-signal lostlife(lives)
+signal damagetaken()
+signal killedenemy()
 
 # alive dead state + health
 enum States  { GROUNDED, DEAD, JUMPING, FALLING, COYOTE, DASHING, ATTACK }
 var current_state = States.FALLING
-var health = 3
-var lives = 3
-var score = 0
+
+var hitsTaken = 0
+
 var current_respawn: Vector2
 
 #animation handling
@@ -207,31 +207,26 @@ func attack() -> void:
 
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
+		killed_enemy()
 		body.die()
 
 #Death/ damage logic
 func damage() -> void:
 	current_state = States.DEAD
 	dashparticles.hide()
-	if health > 0 and respawn_timer.time_left == 0:
-		health -= 1
-		damagetaken.emit(health)
+	if respawn_timer.time_left == 0:
+		hitsTaken += 1
+		damagetaken.emit()
 		#will add dammage direction eventually
 		death_anim.play("Death")
 		death_sound.play()
 		anisprite.hide()
-		if health == 0:
-			lives -= 1
-			Engine.time_scale = 0.5
-			if lives >= 0:
-				death_timer.start()
-		else:
-			respawn_timer.start() #Starts the time where you slow down
+		respawn_timer.start() #Starts the time where you slow down
 
-func _on_damagetaken(_health: Variant) -> void:
-	Engine.time_scale = 0.5 # slows down time
-	respawn_timer.start() # Replace with function body.
-	anisprite.modulate = Color.RED # turns me guy red
+#func _on_damagetaken(_health: Variant) -> void:
+	#Engine.time_scale = 0.5 # slows down time
+	#respawn_timer.start() # Replace with function body.
+	#anisprite.modulate = Color.RED # turns me guy red
 
 func _on_respawn_timer_timeout() -> void:
 	Engine.time_scale = 1 #sets speed back to normal
@@ -244,11 +239,7 @@ func _on_respawn_timer_timeout() -> void:
 func _on_death_timer_timeout() -> void:
 	Engine.time_scale = 1
 	anisprite.modulate = Color.WHITE
-	lostlife.emit(lives)
 	anisprite.show()
-
-func heal() -> void:
-	health += 1
 
 func set_respawn_pos(pos: Vector2) -> void:
 	current_respawn = pos
@@ -259,3 +250,6 @@ func set_respawn_pos(pos: Vector2) -> void:
 
 func _on_main_menu_generate() -> void:
 	generate = true
+
+func killed_enemy() -> void:
+	killedenemy.emit()
