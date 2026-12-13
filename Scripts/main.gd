@@ -8,6 +8,8 @@ extends Node2D
 @onready var rewind_sound = $HUD/Rewind_sound
 @onready var floor_timer = $Floor_timer
 
+signal playerposupdate(pos: Vector2)
+
 var money: float = 0.0
 var current_floor_time: int = 0 # should be updated by map gen based on how many rooms generated for the floor
 var time_bonus: float = 200.0
@@ -16,6 +18,7 @@ func _ready() -> void:
 	pass
 	
 func _process(delta: float) -> void:
+	playerposupdate.emit(player.global_position)
 	HUD.update_timer(floor_timer.time_left)
 	
 func _on_player_damagetaken() -> void:
