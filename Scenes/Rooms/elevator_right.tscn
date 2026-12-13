@@ -237,3 +237,4 @@ position = Vector2(64, 1216)
 [connection signal="body_entered" from="player detector" to="." method="_on_player_detector_body_entered"]
 [connection signal="body_entered" from="player detector" to="level change menu" method="_on_player_detector_body_entered"]
 [connection signal="body_exited" from="player detector" to="level change menu" method="_on_player_detector_body_exited"]
+[connection signal="diffcultyset" from="level change menu" to="." method="_on_level_change_menu_diffcultyset"]

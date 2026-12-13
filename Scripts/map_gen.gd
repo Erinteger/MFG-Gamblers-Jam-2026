@@ -98,7 +98,7 @@ func generate_floor(amount_of_rooms):
 	clear_rooms()
 	var previous_room = generate_room(true, "left", 0) # creates the left elevator for first room gen
 	var previous_room_type = -1
-	for i in range(1, amount_of_rooms + 1): 
+	for i in range(0): 
 		var chosen_room = get_random_room() # gets the chosen room
 		while chosen_room == previous_room_type: # checks if the room type is the same as the last one and if it is trys again
 			chosen_room = get_random_room()
@@ -123,17 +123,17 @@ func generate_floor(amount_of_rooms):
 # difculty and calling gen
 #------------------
 
-func _on_level_change_menu_diffcultyset(new_difficulty) -> void:
+func _on_elevator_right_diffcultyset(new_difficulty) -> void: # WHY THE FUCK ISNT THIS CALLING PROPERLY
 	difficulty = new_difficulty
 	randomize() # randomises seed
-	amount_of_rooms = randi_range(1, 11) # gets random num between 1 and 11
+	amount_of_rooms = randi_range(15, 20)
 	floor_time.emit(amount_of_rooms) # yo dare move this signal to wherever it needs to be called in floor gen logic
 	generate_floor(amount_of_rooms) # generates the rooms with that random num
 
 func _on_main_menu_generate() -> void:
 	difficulty = 0
 	randomize() # randomises seed
-	amount_of_rooms = randi_range(15, 20) # gets random num between 1 and 11
+	amount_of_rooms = randi_range(15, 20)
 	floor_time.emit(amount_of_rooms)
 	generate_floor(amount_of_rooms) # generates the rooms with that random num
 

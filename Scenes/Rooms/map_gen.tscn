@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://bpvlch557dskq"]
 
 [ext_resource type="Script" uid="uid://domm8b16d6aa2" path="res://Scripts/map_gen.gd" id="1_yvtpi"]
+[ext_resource type="PackedScene" uid="uid://k5vjktgxfq8x" path="res://Scenes/Rooms/elevator_right.tscn" id="2_v2s11"]
 
 [node name="Map gen" type="Node2D" unique_id=199749677]
 script = ExtResource("1_yvtpi")
+
+[node name="Elevator_right" parent="." unique_id=574451529 instance=ExtResource("2_v2s11")]
+position = Vector2(0, 1632)
+
+[connection signal="diffcultyset" from="Elevator_right" to="." method="_on_elevator_right_diffcultyset"]
