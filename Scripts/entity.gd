@@ -12,7 +12,5 @@ func change_target(pos: Vector2) -> void:
 	player_pos = pos
 
 func _physics_process(delta: float) -> void:
-	velocity = global_position.direction_to((player_pos)) * SPEED
-	velocity += clamp(global_position.direction_to(player_pos) * SPEED, Vector2(-(SPEED), -(SPEED)), Vector2(SPEED, SPEED))
-
+	velocity = global_position.direction_to(player_pos) * (SPEED * global_position.distance)
 	move_and_slide()

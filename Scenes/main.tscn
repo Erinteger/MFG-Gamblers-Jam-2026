@@ -29,6 +29,7 @@ one_shot = true
 
 [node name="Entity" parent="." unique_id=1875216982 instance=ExtResource("6_21xkr")]
 position = Vector2(-1071, -625)
+SPEED = null
 
 [connection signal="generate" from="Main menu" to="Map gen" method="_on_main_menu_generate"]
 [connection signal="generate" from="Main menu" to="Player" method="_on_main_menu_generate"]
