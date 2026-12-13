@@ -12,7 +12,6 @@ func update_timer(time_left) -> void:
 	#format correctly
 	var mins_str = str(mins)
 	var secs_str = str(secs)
-	print(len(mins_str))
 	if len(mins_str) < 2:
 		mins_str = ("0" + mins_str)
 	if len(secs_str) < 2:

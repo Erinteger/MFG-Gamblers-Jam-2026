@@ -1,21 +1,6 @@
 [gd_scene format=3 uid="uid://bpvlch557dskq"]
 
 [ext_resource type="Script" uid="uid://domm8b16d6aa2" path="res://Scripts/map_gen.gd" id="1_yvtpi"]
-[ext_resource type="PackedScene" uid="uid://vounoyolhg4v" path="res://Scenes/menus/level_change_menu.tscn" id="2_l6a1f"]
-[ext_resource type="PackedScene" uid="uid://nljjt62ikj8o" path="res://Scenes/Rooms/elevator_left.tscn" id="4_l6a1f"]
-[ext_resource type="PackedScene" uid="uid://k5vjktgxfq8x" path="res://Scenes/Rooms/elevator_right.tscn" id="5_qpx88"]
 
 [node name="Map gen" type="Node2D" unique_id=199749677]
 script = ExtResource("1_yvtpi")
-
-[node name="level change menu" parent="." unique_id=1947175970 instance=ExtResource("2_l6a1f")]
-
-[node name="Elevator_left" parent="." unique_id=2044003409 instance=ExtResource("4_l6a1f")]
-visible = false
-position = Vector2(0, 2230)
-
-[node name="Elevator_right" parent="." unique_id=249349772 instance=ExtResource("5_qpx88")]
-visible = false
-position = Vector2(0, 2230)
-
-[connection signal="diffcultyset" from="level change menu" to="." method="_on_level_change_menu_diffcultyset"]

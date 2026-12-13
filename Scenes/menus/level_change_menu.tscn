@@ -2,16 +2,12 @@
 
 [ext_resource type="Script" uid="uid://boe1slcrsth8v" path="res://Scripts/level_change_menu.gd" id="1_75ori"]
 
-[node name="level change menu" type="Control" unique_id=1947175970]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="level change menu" type="CanvasLayer" unique_id=731406901]
+visible = false
 script = ExtResource("1_75ori")
 
 [node name="background" type="Control" parent="." unique_id=1901394270]
+layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -41,6 +37,7 @@ offset_bottom = 72.0
 text = "Elevator:"
 
 [node name="Crank" type="Control" parent="." unique_id=1102716593]
+layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0

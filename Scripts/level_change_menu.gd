@@ -1,6 +1,6 @@
-extends Control
+extends CanvasLayer
 
-@onready var level_change_menu: Control = $"."
+@onready var level_change_menu: CanvasLayer = $"."
 @onready var accept: Button = $Crank/accept
 @onready var crankbuttondown: Button = $Crank/Crankbuttondown
 @onready var crankbuttonup: Button = $Crank/Crankbuttonup
@@ -12,7 +12,6 @@ var Cranklevel: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	hide()
 	crank_level_and_current_level.append_text("Cranked to:" + str(Cranklevel)) # sets text of text label
 
 func _physics_process(_delta: float) -> void:
@@ -29,17 +28,16 @@ func _on_crankbuttondown_pressed() -> void:
 
 func _on_accept_pressed() -> void:
 	diffcultyset.emit(Cranklevel)
-	level_change_menu.release_focus()
 
 func _on_crankbuttonup_pressed() -> void:
 	Cranklevel += 1
 
-#-------------------------
-#player enters elevator
-#-------------------------
 
-func _on_elevator_left_playerentered() -> void: # on entering the left elevator
-	pass
+func _on_player_detector_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		level_change_menu.show()
 
-func _on_elevator_right_playerentered() -> void: # on entering the right elevator
-	pass
+
+func _on_player_detector_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		level_change_menu.hide()

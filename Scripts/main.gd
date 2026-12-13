@@ -17,7 +17,7 @@ var time_bonus: float = 200.0
 func _ready() -> void:
 	pass
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	playerposupdate.emit(player.global_position)
 	HUD.update_timer(floor_timer.time_left)
 	
