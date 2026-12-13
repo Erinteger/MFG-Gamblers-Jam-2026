@@ -18,15 +18,10 @@ func _ready() -> void:
 func change_target(pos: Vector2) -> void:
 	player_pos = pos
 
-<<<<<<< HEAD
 func _physics_process(_delta: float) -> void:
 	velocity = global_position.direction_to((player_pos)) * SPEED
 	velocity += clamp(global_position.direction_to(player_pos) * SPEED, Vector2(-(SPEED), -(SPEED)), Vector2(SPEED, SPEED))
 
-=======
-func _physics_process(delta: float) -> void:
-	velocity = global_position.direction_to(player_pos) * clampf((SPEED + SPEED_MODIFIER) * (global_position.distance_to(player_pos) * 1.5), -(MAX_SPEED), MAX_SPEED)
->>>>>>> 19a54fe2061e780861c297cdd225b2336ebc3ca6
 	move_and_slide()
 
 func _on_speed_increase_timeout() -> void:
