@@ -4,6 +4,7 @@
 <h2>Themes</h2>
 <p><strong>Main Theme -&nbsp;</strong>Cranked to 11!</p>
 <p><strong>Bonus Restriction -&nbsp;</strong>The game uses the real-world time (sadly incomplete due to scope creep - oops)</p>
+<h2>Itch.io Page - <a href="https://erinteger.itch.io/mole-game">Here</a></h2>
 <h2><span class="ch">Team Members</span></h2>
 <ul>
 <li>Erin (<a href="https://github.com/Erinteger">Erinteger</a>)
