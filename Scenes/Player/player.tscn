@@ -333,7 +333,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p8bsu"]
-size = Vector2(88, 38)
+size = Vector2(74, 97)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2ygrm"]
 particle_flag_disable_z = true
@@ -377,7 +377,7 @@ offset = Vector2(0, -32)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attack_hitbox" unique_id=591187233]
-position = Vector2(62, 0)
+position = Vector2(55, -4.5)
 shape = SubResource("RectangleShape2D_p8bsu")
 disabled = true
 
