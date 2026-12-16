@@ -17,7 +17,8 @@ var time_bonus: float = 200.0
 var time_up = false
 
 func _ready() -> void:
-	pass
+	floor_timer.wait_time = 70
+	floor_timer.start()
 	
 func _process(_delta: float) -> void:
 	playerposupdate.emit(player.global_position)
